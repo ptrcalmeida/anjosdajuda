@@ -419,7 +419,7 @@
     "age": 1,
     "description": "Forte chegou em maio com ferimentos graves e tomado por parasitas. Sobreviveu — e o nome ficou. Com 1 ano, preto com peito branco, ele é prova de que força de vontade tem forma.",
     "photo": "/pets/forte.jpg",
-    "status": "available",
+    "status": "adopted",
     "featured": false
   },
   {
@@ -608,7 +608,7 @@
     "age": 8,
     "description": "Nina tem 8 anos e uma história que exige respeito. Atropelada em fevereiro, passou por cirurgias e se recuperou com a força de quem sabe que ainda tem muito pra viver. Pastor alemão de porte nobre e olhar sereno — ela não precisa de muito, só de um lar à altura da sua lealdade.",
     "photo": "/pets/nina.jpg",
-    "status": "available",
+    "status": "adopted",
     "featured": false
   },
   {
