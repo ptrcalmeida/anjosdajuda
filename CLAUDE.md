@@ -21,8 +21,8 @@ Stack: Next.js 16.2.1 + TypeScript + Tailwind CSS v4 + Stripe.
 - `status` values: `"available"` | `"adopted"` | `"fostered"` — only `"available"` shows in gallery
 - `neutered: false` shows "✓ Vacinado · Castração pendente" badge instead of "✓ Castrado · Vacinado"
 - `age_label` overrides the age number display (e.g. "2 meses", "filhote")
-- 65 pets in pets.json (2026-11-10), 28 available. Recently adopted: Amora (2026-11-10), Dalila + Pretinha + gatos filhotes (2026-10-09), Nala + 6 litter puppies (2026-10-05), Rapunzel (2026-08-20), Ursa + Pimenta (2026-08-02). Earlier: Lobinho, Pérola, Carambola, Coco, Açafrão, Âmbar, Fumaça, Pitanga, Tinta, Noite, Sombra, Flocos, Preta x2. Bento & Faísca → adopted (2026-06-22). Rosa renamed to Maggie.
-- FeaturedPets shows first 3 pets with `featured: true && status: "available"` in file order — currently Barão, Maggie, Esperança
+- 66 pets in pets.json (2026-12-14), 22 available. Recently adopted: Forte + Nina (2026-11-11), Esperança + Gengibre + Mel + Bibi + Munchkin (2026-11-11), Amora (2026-11-10), Dalila + Pretinha + gatos filhotes (2026-10-09), Nala + 6 litter puppies (2026-10-05), Rapunzel (2026-08-20), Ursa + Pimenta (2026-08-02). Earlier: Lobinho, Pérola, Carambola, Coco, Açafrão, Âmbar, Fumaça, Pitanga, Tinta, Noite, Sombra, Flocos, Preta x2. Bento & Faísca → adopted (2026-06-22). Rosa renamed to Maggie. Farofa gender corrected to Fêmea. Margarida added 2026-11-10 (7 meses, pequeno porte, castrada).
+- FeaturedPets shows first 3 pets with `featured: true && status: "available"` in file order — currently Farofa, Maggie, Margarida
 - Filhotes share group photo until individual photos are available — update photo field when new shots come in
 - Pet photos served from: `public/pets/`
 - Story/ONG photos served from: `public/story/`
