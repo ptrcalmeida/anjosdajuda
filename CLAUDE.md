@@ -67,11 +67,8 @@ Stack: Next.js 16.2.1 + TypeScript + Tailwind CSS v4 + Stripe.
 - `src/app/voluntarie/page.tsx` — 6 role cards + group photo hero
 - Group photo: `public/story/voluntarios-grupo.jpg` (source: `src/components/stock images/AnjosDAjuda_LuisaRiekes-88.jpg`)
 
-## Donors (private — NOT in repo)
-- Tracked in `~/Documents/anjosdajuda-donors.csv`
-- Danilo Santini Hipólito — R$50/mês — MasterCard ••••2783
-- Ana Cristina Queiroz Leite — R$250/mês — Visa ••••7421
-- Both need to migrate to new payment platform eventually
+## Donors (private — NEVER in repo)
+- Donor data is personal data (LGPD). Keep it only in the ONG's private records, never in this public repository.
 
 ## Stripe integration details
 - One-time: `payment_method_types: ["card"]` — PIX requires activation in Stripe Dashboard (contact support)
@@ -80,8 +77,8 @@ Stack: Next.js 16.2.1 + TypeScript + Tailwind CSS v4 + Stripe.
 - Google Pay / Apple Pay: enabled automatically by Stripe when card wallets are on in Dashboard
 
 ## Google Ads (Ad Grants)
-- Ads tag: AW-18054286952 — installed in `src/app/layout.tsx`
-- Analytics 4: G-0DLPGC6C0C — installed in `src/app/layout.tsx`
+- Ads tag: AW-18054286952 — loaded by `src/components/layout/CookieConsent.tsx` after consent
+- Analytics 4: G-0DLPGC6C0C — loaded by `src/components/layout/CookieConsent.tsx` after consent
 - Both configured in the same gtag init script block
 - Conversion: AW-18054286952/dFj0CLWKipMcEOic-qBD
   - Fires on `/doe/sucesso` (donation completed)
@@ -108,8 +105,20 @@ Stack: Next.js 16.2.1 + TypeScript + Tailwind CSS v4 + Stripe.
 - Main remaining weight: GTM (176KB) + Ads tag (152KB) — not reducible without removing tracking
 - Vercel redirect (anjosdajuda.org → www): fix via Vercel Dashboard → Settings → Domains → set primary
 
-## Favicon
-- `src/app/icon.svg` — paw print, navy background + light purple (#C084FC)
+## Logo and favicon
+- Official logo: `public/logo-anjos-dajuda.png` (circular crop of the logo the ONG sent, 2026-12). Do not redraw it. The logo text reads "NOSSSA" (typo in the original art) — fix only with a new official file.
+- `src/app/icon.png` + `src/app/apple-icon.png` — generated from the official logo
+
+## Redesign 2026-12 (castração as protagonist)
+- Nav order: Castração → Adote → Apadrinhamento PET → Como ajudar (/voluntarie) → Quem somos → Contato
+- `src/app/castracao/page.tsx` — mutirões agenda, meta, pré-inscrição, FAQ (+FAQPage schema). Data: `src/data/mutiroes.json` (`situacao`: em_breve | abertas | esgotadas | realizado) and `src/data/castracao.json`
+- `src/app/apadrinhamento/page.tsx` — business sponsorship of castrations (R$190 = 1 castração). Separate from ração (/parceria). Partners in `src/data/parceiros.json`, shown only with `autorizado: true`
+- `src/app/transparencia/page.tsx` — `src/data/transparencia.json` (distribuição, recursos, documentos)
+- `src/app/privacidade/page.tsx` — LGPD policy
+- `src/app/adote/[id]/page.tsx` — one page per available/fostered pet
+- Forms (`src/components/ui/WhatsAppForm.tsx`) store nothing: they open WhatsApp with a prefilled message, after consent
+- GA4 + Google Ads load only after cookie consent (`src/components/layout/CookieConsent.tsx`, localStorage `consentimento`). Conversions (adopt click, /doe/sucesso) also live there
+- Never invent dates, numbers, partners or animals: empty data shows "Data em definição" / "em breve" states
 
 ## Deployment
 - GitHub → Vercel (automatic deploys on push to main)

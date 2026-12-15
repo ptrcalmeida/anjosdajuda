@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { MapPin, Phone, Mail } from "lucide-react";
+import { CookiePreferencesButton } from "@/components/layout/CookieConsent";
 
 function InstagramIcon({ className }: { className?: string }) {
   return (
@@ -37,7 +38,7 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <div className="mb-3">
-              <Image src="/logo.jpg" alt="Anjos d'Ajuda" width={64} height={64} className="rounded-lg bg-white p-1" />
+              <Image src="/logo-anjos-dajuda.png" alt="ONG Anjos d'Ajuda — Controle populacional é a nossa missão" width={88} height={88} className="rounded-full bg-white" />
             </div>
             <p className="text-white/60 text-sm leading-relaxed mb-6 max-w-xs">
               13 anos atacando a causa — não o sintoma. Sem salários. Sem apoio público. Só propósito.
@@ -91,12 +92,15 @@ export default function Footer() {
             <p className="text-xs font-semibold uppercase tracking-widest text-white/40 mb-4">Navegação</p>
             <nav className="flex flex-col gap-3">
               {[
-                { href: "/sobre", label: "Quem Somos" },
-                { href: "/adote", label: "Adote um Pet" },
-                { href: "/doe", label: "Faça uma Doação" },
+                { href: "/castracao", label: "Castração" },
+                { href: "/adote", label: "Adote um pet" },
+                { href: "/apadrinhamento", label: "Apadrinhamento PET" },
+                { href: "/doe", label: "Faça uma doação" },
                 { href: "/voluntarie", label: "Voluntarie-se" },
+                { href: "/parceria", label: "Parceria de ração" },
+                { href: "/sobre", label: "Quem somos" },
+                { href: "/transparencia", label: "Transparência" },
                 { href: "/contato", label: "Contato" },
-                { href: "/parceria", label: "Parceria de Ração" },
               ].map((link) => (
                 <Link
                   key={link.href}
@@ -131,7 +135,11 @@ export default function Footer() {
 
         <div className="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/30">
           <p>CNPJ: 20.699.396/0001-14</p>
-          <p>© {new Date().getFullYear()} Anjos d&apos;Ajuda. Todos os direitos reservados.</p>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <Link href="/privacidade" className="hover:text-white transition-colors">Privacidade</Link>
+            <CookiePreferencesButton className="hover:text-white transition-colors" />
+            <p>© {new Date().getFullYear()} Anjos d&apos;Ajuda. Todos os direitos reservados.</p>
+          </div>
         </div>
       </div>
     </footer>

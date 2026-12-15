@@ -6,7 +6,7 @@ const story = {
   name: "Nala",
   label: "Quando não há outra saída",
   title: "O resgate não é nossa missão. É nossa responsabilidade.",
-  body: "A Anjos d'Ajuda não é uma ONG de resgate, nossa missão é a castração e educação. Mas quando o poder público falha e o sofrimento está na nossa frente, não desviamos o olhar. Nala foi atropelada, perdeu um membro dianteiro, e ninguém ia ajudá-la. Resgatamos, reabilitamos e encontramos lar temporário. Ela aguarda adoção.",
+  body: "A Anjos d'Ajuda não é uma ONG de resgate, nossa missão é a castração e educação. Mas quando o poder público falha e o sofrimento está na nossa frente, não desviamos o olhar. Nala foi atropelada, perdeu um membro dianteiro, e ninguém ia ajudá-la. Resgatamos, reabilitamos e encontramos lar temporário. Hoje a Nala tem uma família.",
 };
 
 export default function RescueHighlight() {
@@ -15,10 +15,10 @@ export default function RescueHighlight() {
       <div className="max-w-6xl mx-auto">
         <div className="mb-10 text-center">
           <p className="text-xs font-semibold uppercase tracking-widest text-[#C084FC] mb-3">
-            Resgate em situações extremas
+            Casos extremos
           </p>
           <h2 className="text-3xl md:text-4xl font-black text-white">
-            Quando o poder público não chega, nós chegamos
+            Quando não há outra saída
           </h2>
         </div>
 

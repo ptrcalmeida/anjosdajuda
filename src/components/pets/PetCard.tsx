@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { AdoptButton } from "./AdoptButton";
 import { ExpandableDescription } from "./ExpandableDescription";
 
@@ -16,10 +17,17 @@ export interface Pet {
   featured: boolean;
 }
 
+export function petAge(pet: Pet) {
+  return (
+    pet.age_label ??
+    (pet.age !== null ? (pet.age === 1 ? "1 ano" : `${pet.age} anos`) : "Idade desconhecida")
+  );
+}
+
 export function PetCard({ pet }: { pet: Pet }) {
   return (
     <div className="bg-white border border-[#E9D5FF] rounded-xl overflow-hidden flex flex-col">
-      <div className="relative aspect-square bg-[#F3E8FF]">
+      <Link href={`/adote/${pet.id}`} className="relative block aspect-square bg-[#F3E8FF]" aria-label={`Conhecer ${pet.name}`}>
         {pet.photo ? (
           <Image
             src={pet.photo}
@@ -35,16 +43,14 @@ export function PetCard({ pet }: { pet: Pet }) {
             </span>
           </div>
         )}
-      </div>
+      </Link>
 
       <div className="p-5 flex flex-col flex-1">
         <div className="flex items-baseline justify-between mb-1">
-          <h3 className="text-lg font-bold text-[#1A103C]">{pet.name}</h3>
-          <span className="text-xs text-[#7C6B8E] shrink-0 ml-2">
-            {pet.age_label ?? (pet.age !== null
-              ? pet.age === 1 ? "1 ano" : `${pet.age} anos`
-              : "Idade desconhecida")}
-          </span>
+          <h3 className="text-lg font-bold text-[#1A103C]">
+            <Link href={`/adote/${pet.id}`} className="hover:text-[#7E22CE]">{pet.name}</Link>
+          </h3>
+          <span className="text-xs text-[#7C6B8E] shrink-0 ml-2">{petAge(pet)}</span>
         </div>
         <p className="text-xs font-medium text-[#7E22CE] mb-3">
           {pet.species} · {pet.gender}

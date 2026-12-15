@@ -1,0 +1,37 @@
+{
+  "publico": [
+    "Cães e gatos de famílias de baixa renda de Arraial d'Ajuda e região",
+    "Animais de rua levados por moradores e protetores"
+  ],
+  "orientacoes": [
+    "Faça a pré-inscrição nesta página ou pelo WhatsApp.",
+    "A equipe confirma sua vaga pelo WhatsApp e envia as orientações de preparo e de pós-operatório.",
+    "No dia do mutirão, siga as orientações recebidas e chegue no horário combinado."
+  ],
+  "faq": [
+    {
+      "pergunta": "Por que a castração é a principal frente da ONG?",
+      "resposta": "Porque ela evita o abandono antes que ele aconteça. Uma única fêmea não castrada pode gerar até 67 filhotes em seis anos. Resgatar alivia o sofrimento imediato; castrar e educar resolvem o problema na origem."
+    },
+    {
+      "pergunta": "Quem pode participar dos mutirões?",
+      "resposta": "Os mutirões atendem cães e gatos de famílias de baixa renda e animais de rua de Arraial d'Ajuda e região. As vagas são limitadas e a equipe confirma cada inscrição pelo WhatsApp."
+    },
+    {
+      "pergunta": "Como faço a inscrição?",
+      "resposta": "Preencha a pré-inscrição nesta página ou chame a equipe no WhatsApp. A pré-inscrição não garante vaga: uma pessoa da equipe entra em contato para confirmar data, horário e preparo."
+    },
+    {
+      "pergunta": "Quanto custa uma castração para a ONG?",
+      "resposta": "Cada castração custa cerca de R$ 190 para a ONG. É por isso que cada doação e cada empresa apadrinhadora fazem diferença direta no número de animais atendidos."
+    },
+    {
+      "pergunta": "A castração muda o comportamento do animal?",
+      "resposta": "Em machos, estudos mostram até 90% menos perambulação depois da castração, além de menos brigas e menos formação de matilhas. O animal tende a ficar mais perto de casa."
+    },
+    {
+      "pergunta": "Não tenho animal. Como posso ajudar os mutirões?",
+      "resposta": "Você pode doar (R$ 190 financiam uma castração), ser voluntário ou indicar a empresa onde trabalha para o Apadrinhamento PET."
+    }
+  ]
+}

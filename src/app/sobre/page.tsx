@@ -310,9 +310,8 @@ export default function SobrePage() {
           </p>
           <p className="text-lg text-[#7C6B8E] leading-relaxed">
             Bem-estar animal é uma questão de saúde pública, de educação e de
-            gestão urbana. Esses temas merecem atenção — e nas próximas eleições,
-            vale perguntar: o candidato que você vai apoiar tem um compromisso real
-            com o bem-estar dos animais e com a comunidade que cuida deles?
+            gestão urbana. Castrar e educar continuam sendo a forma mais eficaz de
+            mudar esse quadro.
           </p>
         </div>
       </section>

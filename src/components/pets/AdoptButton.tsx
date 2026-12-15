@@ -3,7 +3,7 @@
 declare function gtag_report_conversion(url?: string): boolean;
 
 export function AdoptButton({ petId, petName }: { petId: string; petName: string }) {
-  const message = `Olá! Quero adotar ${petName} da Anjos d'Ajuda 🐾 https://anjosdajuda.org/adote`;
+  const message = `Olá! Quero adotar ${petName} da Anjos d'Ajuda 🐾 https://anjosdajuda.org/adote/${petId}`;
   const href = `https://wa.me/5573999214880?text=${encodeURIComponent(message)}`;
 
   return (

@@ -1,0 +1,9 @@
+{
+  "distribuicao": [
+    { "percentual": 70, "area": "Castração e esterilização", "descricao": "Mutirões regulares, insumos cirúrgicos e apoio a veterinários voluntários." },
+    { "percentual": 20, "area": "Alimentação", "descricao": "Ração para os animais sob responsabilidade da ONG." },
+    { "percentual": 10, "area": "Resgate e tratamento", "descricao": "Emergências veterinárias em casos extremos, quando não há outra saída." }
+  ],
+  "recursos": [],
+  "documentos": []
+}

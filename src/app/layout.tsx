@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
+import { CookieConsent } from "@/components/layout/CookieConsent";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
@@ -14,9 +14,9 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Anjos d'Ajuda — Proteção e Adoção de Animais em Arraial d'Ajuda",
+  title: "ONG Anjos d'Ajuda — Castração e proteção animal em Arraial d'Ajuda (BA)",
   description:
-    "ONG sem fins lucrativos em Arraial d'Ajuda (BA). Desde 2013 castramos cães e gatos, resgatamos animais abandonados e promovemos adoção responsável no Sul da Bahia. Doe ou adote.",
+    "ONG sem fins lucrativos em Arraial d'Ajuda, Porto Seguro (BA). Desde 2013 fazemos mutirões de castração de cães e gatos, educação e adoção responsável no Sul da Bahia. Castre, doe ou adote.",
   metadataBase: new URL("https://anjosdajuda.org"),
   openGraph: {
     type: "website",
@@ -58,7 +58,7 @@ const organizationSchema = {
   "name": "Anjos d'Ajuda",
   "alternateName": "Anjos da Ajuda",
   "url": "https://anjosdajuda.org",
-  "logo": "https://anjosdajuda.org/logo.jpg",
+  "logo": "https://anjosdajuda.org/logo-anjos-dajuda.png",
   "foundingDate": "2013",
   "description": "ONG sem fins lucrativos fundada em 2013 em Arraial d'Ajuda, Bahia. Castração, resgate e adoção responsável de cães e gatos no Sul da Bahia.",
   "address": {
@@ -120,36 +120,7 @@ export default function RootLayout({
         <main className="flex-1">{children}</main>
         <Footer />
         <WhatsAppFloat />
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-0DLPGC6C0C"
-          strategy="afterInteractive"
-        />
-        <Script id="gtag-init" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-0DLPGC6C0C');
-            gtag('config', 'AW-18054286952');
-          `}
-        </Script>
-        <Script id="gtag-adopt-conversion" strategy="afterInteractive">
-          {`
-            function gtag_report_conversion(url) {
-              var callback = function () {
-                if (typeof(url) != 'undefined') { window.location = url; }
-              };
-              gtag('event', 'conversion', {
-                'send_to': 'AW-18054286952/dFj0CLWKipMcEOic-qBD',
-                'value': 1.0,
-                'currency': 'BRL',
-                'transaction_id': '',
-                'event_callback': callback
-              });
-              return false;
-            }
-          `}
-        </Script>
+        <CookieConsent />
       </body>
     </html>
   );
