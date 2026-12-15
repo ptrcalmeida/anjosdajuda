@@ -8,6 +8,8 @@ export interface Pet {
   age: number | null;
   age_label?: string;
   neutered?: boolean;
+  /** Padrão: vacinado. `null` = não informado; `false` = vacinação pendente. */
+  vaccinated?: boolean | null;
   description: string;
   photo: string | null;
   status: string;

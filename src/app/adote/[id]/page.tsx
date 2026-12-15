@@ -45,8 +45,8 @@ export default async function PetPage({ params }: PageProps<"/adote/[id]">) {
     ["Espécie", pet.species],
     ["Sexo", pet.gender],
     ["Idade", petAge(pet)],
-    ["Vacinação", "Vacinado"],
-    ["Castração", pet.neutered === false ? "Pendente" : "Castrado"],
+    ["Vacinação", pet.vaccinated === null ? "Não informado" : pet.vaccinated === false ? "Pendente" : pet.gender === "Fêmea" ? "Vacinada" : "Vacinado"],
+    ["Castração", pet.neutered === false ? "Pendente" : pet.gender === "Fêmea" ? "Castrada" : "Castrado"],
     ["Adoção", "Para todo o Brasil"],
   ];
 
