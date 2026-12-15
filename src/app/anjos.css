@@ -370,3 +370,14 @@ ol { list-style: decimal; }
 .cookie__actions { display: flex; gap: 10px; justify-content: flex-end; }
 
 }
+
+/* Valores (Quem somos) */
+@layer components {
+.values { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.values li { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--roxo-600); border-radius: var(--radius); padding: 20px 18px; display: flex; flex-direction: column; gap: 6px; }
+.values strong { color: var(--roxo-900); font-size: 1.05rem; }
+.values span { color: var(--ink-2); font-size: .95rem; line-height: 1.5; }
+@media (max-width: 1060px) { .values { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) { .values { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .values { grid-template-columns: 1fr; } }
+}

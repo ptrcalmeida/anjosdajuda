@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Depoimentos, Stats } from "@/components/blocks";
+import { CardIcon, Depoimentos, Icons, Stats } from "@/components/blocks";
 
 export const metadata: Metadata = {
   title: "Quem Somos — ONG Anjos d'Ajuda, Arraial d'Ajuda BA",
@@ -9,6 +9,14 @@ export const metadata: Metadata = {
     "Fundada em 2013 por Jeannette Eggengoor, a Anjos d'Ajuda é uma associação sem fins lucrativos de Arraial d'Ajuda (BA), afiliada à Rede FEBRACA, que combate o abandono animal com castração e educação.",
   alternates: { canonical: "/quem-somos" },
 };
+
+const valores = [
+  ["Respeito à vida", "Todo animal merece dignidade, cuidado e proteção."],
+  ["Responsabilidade", "Atuar na raiz do problema, buscando soluções duradouras."],
+  ["Educação", "Transformar a relação entre pessoas e animais por meio da conscientização."],
+  ["Solidariedade", "Unir pessoas em torno de uma causa comum."],
+  ["Comprometimento", "Trabalhar com transparência, dedicação e perseverança."],
+];
 
 export default function QuemSomosPage() {
   return (
@@ -36,10 +44,46 @@ export default function QuemSomosPage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="t-missao">
+      <section className="section" id="missao" aria-labelledby="t-mvv">
+        <div className="wrap">
+          <div className="section-head">
+            <span className="eyebrow">Quem somos</span>
+            <h2 id="t-mvv">Missão, visão e valores</h2>
+          </div>
+          <div className="cols cols--2">
+            <div className="card card--tint">
+              <CardIcon>{Icons.heart}</CardIcon>
+              <h3>Missão</h3>
+              <p>
+                Promover o bem-estar animal por meio da castração, educação e conscientização, combatendo o abandono e
+                contribuindo para uma convivência mais responsável e respeitosa entre pessoas e animais.
+              </p>
+            </div>
+            <div className="card card--tint">
+              <CardIcon>{Icons.star}</CardIcon>
+              <h3>Visão</h3>
+              <p>
+                Construir uma comunidade onde todos os animais sejam respeitados e protegidos, com menos abandono, mais
+                responsabilidade e uma cultura permanente de cuidado e proteção animal.
+              </p>
+            </div>
+          </div>
+          <h3 style={{ fontSize: "1.5rem", margin: "48px 0 20px" }}>Valores</h3>
+          <ul className="values">
+            {valores.map(([t, d]) => (
+              <li key={t}>
+                <strong>{t}</strong>
+                <span>{d}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section section--tint" aria-labelledby="t-missao">
         <div className="wrap split split--top">
           <div>
-            <span className="eyebrow">Nossa missão</span>
+            <span className="eyebrow">Nossa história</span>
             <h2 id="t-missao">Combater o abandono animal com prevenção.</h2>
             <p>
               Fundada em 2013 em Arraial d&apos;Ajuda, Porto Seguro (BA), a Anjos d&apos;Ajuda tem como prioridade a
@@ -51,7 +95,7 @@ export default function QuemSomosPage() {
               repasse do poder público.
             </p>
           </div>
-          <div className="card card--tint">
+          <div className="card">
             <span className="eyebrow">Quem fundou</span>
             <div style={{ display: "flex", gap: 18, alignItems: "center", marginBottom: 12 }}>
               <Image
@@ -76,7 +120,7 @@ export default function QuemSomosPage() {
         </div>
       </section>
 
-      <section className="section section--tint" aria-labelledby="t-frentes">
+      <section className="section" aria-labelledby="t-frentes">
         <div className="wrap">
           <div className="section-head">
             <span className="eyebrow">O que fazemos</span>
@@ -119,7 +163,7 @@ export default function QuemSomosPage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="t-diferenciais">
+      <section className="section section--tint" aria-labelledby="t-diferenciais">
         <div className="wrap">
           <div className="section-head">
             <span className="eyebrow">O que nos torna diferentes</span>

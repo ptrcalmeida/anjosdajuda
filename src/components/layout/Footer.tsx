@@ -34,6 +34,7 @@ export default function Footer() {
           <h2 className="site-footer__title">Institucional</h2>
           <ul>
             <li><Link href="/quem-somos">Quem somos</Link></li>
+            <li><Link href="/quem-somos#missao">Missão, visão e valores</Link></li>
             <li><Link href="/transparencia">Transparência</Link></li>
             <li><Link href="/parceria">Parceria de ração</Link></li>
             <li><Link href="/privacidade">Privacidade</Link></li>
