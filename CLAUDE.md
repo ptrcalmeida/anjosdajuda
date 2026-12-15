@@ -107,7 +107,7 @@ Stack: Next.js 16.2.1 + TypeScript + Tailwind CSS v4 + Stripe.
 ## Redesign 2026-12 (castração as protagonist)
 - Nav order: Castração → Adote → Apadrinhamento PET → Como ajudar (/como-ajudar) → Quem somos → Contato
 - `src/app/castracao/page.tsx` — mutirões agenda, meta, pré-inscrição, FAQ (+FAQPage schema). Data: `src/data/mutiroes.json` (`situacao`: em_breve | abertas | esgotadas | realizado) and `src/data/castracao.json`
-- `src/app/apadrinhamento/page.tsx` — business sponsorship of castrations (R$190 = 1 castração). Separate from ração (/parceria). Partners in `src/data/parceiros.json`, shown only with `autorizado: true`
+- `src/app/apadrinhamento/page.tsx` — business sponsorship of castrations (R$190 = 1 castração). Separate from ração (/parceria). Partners in `src/data/parceiros.json`, shown only with `autorizado: true` (fields: nome, instagram, link, foto → `public/parceiros/`, optional logo). Vitrine (`Parceiros` in blocks.tsx) appears on home, /apadrinhamento and /transparencia. 7 apadrinhadores published 2026-12-15 with photos the ONG sent: Aquarela Hotel, Maitei Hotel, Pousada Coqueiros, Pousada Tororão, Vila Mangaba, Cerâmica Libardi, Rede Torres
 - `src/app/transparencia/page.tsx` — `src/data/transparencia.json` (distribuição, recursos, documentos)
 - `src/app/privacidade/page.tsx` — LGPD policy
 - `src/app/adote/[id]/page.tsx` — one page per available/fostered pet

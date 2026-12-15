@@ -1,3 +1,11 @@
 {
-  "apadrinhadores": []
+  "apadrinhadores": [
+    { "nome": "Aquarela Hotel", "instagram": "aquarelahotel", "link": "https://www.instagram.com/aquarelahotel/", "foto": "/parceiros/aquarela-hotel.webp", "autorizado": true },
+    { "nome": "Maitei Hotel", "instagram": "maiteihotel", "link": "https://www.instagram.com/maiteihotel/", "foto": "/parceiros/maitei-hotel.webp", "autorizado": true },
+    { "nome": "Pousada Coqueiros", "instagram": "pousadacoqueiros", "link": "https://www.instagram.com/pousadacoqueiros/", "foto": "/parceiros/pousada-coqueiros.webp", "autorizado": true },
+    { "nome": "Pousada Tororão", "instagram": "pousadatororao", "link": "https://www.instagram.com/pousadatororao/", "foto": "/parceiros/pousada-tororao.webp", "autorizado": true },
+    { "nome": "Vila Mangaba", "instagram": "vilamangaba", "link": "https://www.instagram.com/vilamangaba/", "foto": "/parceiros/vila-mangaba.webp", "autorizado": true },
+    { "nome": "Cerâmica Libardi", "instagram": "ceramicalibardi", "link": "https://www.instagram.com/ceramicalibardi/", "foto": "/parceiros/ceramica-libardi.png", "autorizado": true },
+    { "nome": "Rede Torres", "instagram": "rede_torres", "link": "https://www.instagram.com/rede_torres/", "foto": "/parceiros/rede-torres.webp", "autorizado": true }
+  ]
 }

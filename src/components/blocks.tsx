@@ -253,6 +253,8 @@ interface Parceiro {
   nome: string;
   logo?: string;
   link?: string;
+  instagram?: string;
+  foto?: string;
   autorizado: boolean;
 }
 
@@ -260,11 +262,42 @@ export function Parceiros({ empty }: { empty: string }) {
   const l = (parceiros.apadrinhadores as Parceiro[]).filter((p) => p.autorizado === true);
   if (!l.length) return <p className="empty">{empty}</p>;
   return (
-    <div className="partners">
+    <div className={l.some((p) => p.foto) ? "partners partners--photo" : "partners"}>
       {l.map((p) => {
-        const inner = p.logo ? <Image src={p.logo} alt={p.nome} width={160} height={64} /> : p.nome;
+        const text = (
+          <span className="partner__text">
+            <span className="partner__name">{p.nome}</span>
+            {p.instagram && (
+              <span className="partner__handle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  {Icons.instagram}
+                </svg>
+                @{p.instagram}
+              </span>
+            )}
+          </span>
+        );
+        const inner = p.foto ? (
+          <>
+            <span className="partner__photo">
+              <Image src={p.foto} alt={`Foto de ${p.nome}`} fill sizes="(max-width: 480px) 50vw, 240px" />
+            </span>
+            {text}
+          </>
+        ) : p.logo ? (
+          <Image src={p.logo} alt={p.nome} width={160} height={64} />
+        ) : (
+          text
+        );
         return p.link ? (
-          <a key={p.nome} className="partner" href={p.link} target="_blank" rel="noopener noreferrer">
+          <a
+            key={p.nome}
+            className="partner"
+            href={p.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={p.instagram ? `${p.nome} no Instagram (abre em nova aba)` : undefined}
+          >
             {inner}
           </a>
         ) : (
