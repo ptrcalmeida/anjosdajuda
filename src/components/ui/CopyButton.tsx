@@ -12,13 +12,10 @@ export function CopyButton({ text }: { text: string }) {
   }
 
   return (
-    <div className="flex items-center justify-between gap-4">
-      <span className="font-mono text-[#7E22CE] font-bold break-all">{text}</span>
-      <button
-        onClick={handleCopy}
-        className="shrink-0 text-xs font-bold px-3 py-1.5 rounded-lg border-2 border-[#7E22CE] text-[#7E22CE] hover:bg-[#7E22CE] hover:text-white transition-colors cursor-pointer"
-      >
-        {copied ? "Copiado!" : "Copiar"}
+    <div className="copy-field">
+      <code>{text}</code>
+      <button type="button" className="btn btn--primary btn--sm" onClick={handleCopy}>
+        {copied ? "Copiado ✓" : "Copiar"}
       </button>
     </div>
   );

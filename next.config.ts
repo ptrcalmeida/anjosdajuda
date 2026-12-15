@@ -17,8 +17,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/quem-somos", destination: "/sobre", permanent: true },
-      { source: "/como-ajudar", destination: "/voluntarie", permanent: true },
+      { source: "/sobre", destination: "/quem-somos", permanent: true },
+      { source: "/voluntarie", destination: "/como-ajudar", permanent: true },
       { source: "/castracoes", destination: "/castracao", permanent: true },
       { source: "/mutirao", destination: "/castracao", permanent: true },
       { source: "/apadrinhe", destination: "/apadrinhamento", permanent: true },

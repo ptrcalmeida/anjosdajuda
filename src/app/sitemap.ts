@@ -8,13 +8,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: base, lastModified: new Date("2026-12-15"), changeFrequency: "weekly", priority: 1 },
     { url: `${base}/castracao`, lastModified: new Date("2026-12-15"), changeFrequency: "weekly", priority: 0.95 },
     { url: `${base}/adote`, lastModified: new Date("2026-12-15"), changeFrequency: "weekly", priority: 0.9 },
-    { url: `${base}/doe`, lastModified: new Date("2026-06-01"), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/doe`, lastModified: new Date("2026-12-15"), changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/apadrinhamento`, lastModified: new Date("2026-12-15"), changeFrequency: "monthly", priority: 0.85 },
-    { url: `${base}/parceria`, lastModified: new Date("2026-10-09"), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${base}/sobre`, lastModified: new Date("2026-12-15"), changeFrequency: "monthly", priority: 0.7 },
+    { url: `${base}/parceria`, lastModified: new Date("2026-12-15"), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/quem-somos`, lastModified: new Date("2026-12-15"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/transparencia`, lastModified: new Date("2026-12-15"), changeFrequency: "monthly", priority: 0.7 },
-    { url: `${base}/voluntarie`, lastModified: new Date("2026-04-01"), changeFrequency: "monthly", priority: 0.6 },
-    { url: `${base}/contato`, lastModified: new Date("2026-04-01"), changeFrequency: "yearly", priority: 0.5 },
+    { url: `${base}/como-ajudar`, lastModified: new Date("2026-12-15"), changeFrequency: "monthly", priority: 0.6 },
+    { url: `${base}/contato`, lastModified: new Date("2026-12-15"), changeFrequency: "yearly", priority: 0.5 },
     { url: `${base}/privacidade`, lastModified: new Date("2026-12-15"), changeFrequency: "yearly", priority: 0.3 },
   ];
   const pets: MetadataRoute.Sitemap = petsData

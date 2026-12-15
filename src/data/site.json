@@ -1,0 +1,46 @@
+{
+  "indicadores": {
+    "atualizado_em": "2026-12-11",
+    "fonte": "Números informados pela ONG.",
+    "itens": [
+      { "valor": "10.000+", "rotulo": "animais atendidos", "nota": "desde 2013, em mutirões e atendimentos" },
+      { "valor": "700+", "rotulo": "animais adotados", "nota": "por famílias de todo o Brasil" },
+      { "valor": "30+", "rotulo": "voluntários", "nota": "sem salário, por convicção" },
+      { "valor": "13", "rotulo": "anos de atuação", "nota": "desde 2013, sem repasse público" }
+    ]
+  },
+  "doacao": {
+    "pix_chave": "20.699.396/0001-14",
+    "pix_tipo": "CNPJ",
+    "pix_favorecido": "Anjos da Ajuda",
+    "valores": [
+      { "valor": 50, "descricao": "1 vacina antirrábica" },
+      { "valor": 190, "descricao": "1 castração completa" },
+      { "valor": 380, "descricao": "2 castrações" },
+      { "valor": 500, "descricao": "1 semana de ração" }
+    ],
+    "internacional": {
+      "banco": "Caixa Econômica Federal",
+      "conta": "03948 1292 000577512087-2",
+      "iban": "BR57 0036 0305 0394 8577 5120 872C 1",
+      "swift": "CEFXBRSP"
+    }
+  },
+  "depoimentos": [
+    {
+      "texto": "Anjos d'Ajuda é uma organização séria, que existe e persiste graças à força incansável de Jeannette Eggengoor e de voluntários que não desistem da luta pelos animais — mesmo diante da negligência e do descaso que ainda marcam nosso país. Arraial se torna mais humana por causa do trabalho da Anjos d'Ajuda.",
+      "autor": "Patricia E. de Almeida",
+      "papel": "Voluntária · Médica Veterinária"
+    },
+    {
+      "texto": "Anjos d'Ajuda é uma força grandiosa. Centenas de animais em Arraial d'Ajuda que não teriam chance — resgatados, castrados, cuidados, amados — são a prova viva de que este trabalho importa. Em uma região onde o poder público se ausenta, esta ONG se mantém presente. Que continue.",
+      "autor": "Anônimo",
+      "papel": "Voluntário"
+    },
+    {
+      "texto": "O trabalho da Anjos d'Ajuda vai muito além da castração animal. É um meio de auxílio a animais em necessidade e, acima de tudo, uma ferramenta de educação sobre o nosso papel social. Educação transforma. Cura nossas falhas humanitárias. É exatamente isso que acontece em Arraial d'Ajuda — e é por isso que apoio.",
+      "autor": "Anônimo",
+      "papel": "Apoiador"
+    }
+  ]
+}

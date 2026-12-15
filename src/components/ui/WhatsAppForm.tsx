@@ -1,122 +1,137 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { waLink } from "@/lib/site";
 
 export interface Field {
   name: string;
   label: string;
-  type?: "text" | "tel" | "email" | "select" | "textarea";
+  type?: "text" | "tel" | "email" | "number" | "select" | "textarea" | "checkboxes";
   options?: string[];
   required?: boolean;
   autoComplete?: string;
+  placeholder?: string;
   maxLength?: number;
+  defaultValue?: string;
 }
 
 /**
  * Formulário que não guarda dados no site: monta uma mensagem e abre o
  * WhatsApp da ONG, onde uma pessoa da equipe responde.
+ * `fields` aceita linhas: um array dentro do array vira duas colunas.
  */
 export function WhatsAppForm({
   id,
   intro,
   fields,
   submitLabel,
+  consentText,
 }: {
   id: string;
   intro: string;
-  fields: Field[];
+  fields: (Field | Field[])[];
   submitLabel: string;
+  consentText: string;
 }) {
-  const [consent, setConsent] = useState(false);
+  const uid = useId();
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
+  const flat = fields.flat();
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
-    if (!consent) {
-      setError("Marque a caixa de consentimento para continuar.");
+    if (!form.get("consentimento")) {
+      setError("Marque a caixa de autorização para continuar.");
       return;
     }
-    const lines = fields
+    const lines = flat
       .map((f) => {
-        const v = String(form.get(f.name) ?? "").trim();
-        return v ? `*${f.label}:* ${v}` : "";
+        const v = f.type === "checkboxes" ? form.getAll(f.name).join(", ") : String(form.get(f.name) ?? "").trim();
+        return v && v !== "0" ? `*${f.label}:* ${v}` : "";
       })
       .filter(Boolean);
-    const text = `${intro}\n\n${lines.join("\n")}`;
     setError("");
     setSent(true);
-    window.open(waLink(text), "_blank", "noopener,noreferrer");
+    window.open(waLink(`${intro}\n\n${lines.join("\n")}`), "_blank", "noopener,noreferrer");
   }
 
-  const inputClass =
-    "w-full rounded-lg border border-[#E9D5FF] bg-white px-3 py-2.5 text-[#1A103C] focus:border-[#7E22CE] focus:outline-none";
+  function renderField(f: Field) {
+    const fid = `${uid}-${f.name}`;
+    const label = (
+      <>
+        {f.label} {f.required && <span className="req">*</span>}
+      </>
+    );
+    if (f.type === "checkboxes") {
+      return (
+        <fieldset key={f.name} style={{ border: 0, padding: 0, margin: 0 }}>
+          <legend style={{ fontWeight: 600, fontSize: ".95rem", marginBottom: 8 }}>{f.label}</legend>
+          {f.options?.map((o) => (
+            <label key={o} className="consent">
+              <input type="checkbox" name={f.name} value={o} /> {o}
+            </label>
+          ))}
+        </fieldset>
+      );
+    }
+    return (
+      <div key={f.name}>
+        <label htmlFor={fid}>{label}</label>
+        {f.type === "select" ? (
+          <select id={fid} name={f.name} required={f.required} defaultValue={f.defaultValue ?? ""}>
+            {!f.defaultValue && <option value="">Selecione</option>}
+            {f.options?.map((o) => (
+              <option key={o}>{o}</option>
+            ))}
+          </select>
+        ) : f.type === "textarea" ? (
+          <textarea id={fid} name={f.name} required={f.required} maxLength={f.maxLength ?? 1000} placeholder={f.placeholder} />
+        ) : (
+          <input
+            id={fid}
+            name={f.name}
+            type={f.type ?? "text"}
+            required={f.required}
+            autoComplete={f.autoComplete}
+            placeholder={f.placeholder}
+            maxLength={f.type === "number" ? undefined : f.maxLength ?? 120}
+            min={f.type === "number" ? 0 : undefined}
+            max={f.type === "number" ? 20 : undefined}
+            defaultValue={f.defaultValue}
+          />
+        )}
+      </div>
+    );
+  }
 
   return (
-    <form id={id} onSubmit={onSubmit} className="grid gap-4" noValidate={false}>
-      {fields.map((f) => (
-        <label key={f.name} className="grid gap-1.5 text-sm font-semibold text-[#1A103C]">
-          <span>
-            {f.label}
-            {f.required ? <span className="text-[#7E22CE]"> *</span> : <span className="font-normal text-[#7C6B8E]"> (opcional)</span>}
-          </span>
-          {f.type === "select" ? (
-            <select name={f.name} required={f.required} className={inputClass} defaultValue="">
-              <option value="" disabled>
-                Selecione
-              </option>
-              {f.options?.map((o) => (
-                <option key={o}>{o}</option>
-              ))}
-            </select>
-          ) : f.type === "textarea" ? (
-            <textarea name={f.name} required={f.required} maxLength={f.maxLength ?? 600} rows={3} className={inputClass} />
-          ) : (
-            <input
-              name={f.name}
-              type={f.type ?? "text"}
-              required={f.required}
-              autoComplete={f.autoComplete}
-              maxLength={f.maxLength ?? 120}
-              className={inputClass}
-            />
-          )}
-        </label>
-      ))}
-
-      <label className="flex items-start gap-3 text-sm text-[#7C6B8E]">
-        <input
-          type="checkbox"
-          checked={consent}
-          onChange={(e) => setConsent(e.target.checked)}
-          className="mt-1 h-4 w-4 accent-[#7E22CE]"
-        />
+    <form id={id} className="form" onSubmit={onSubmit}>
+      {fields.map((row, i) =>
+        Array.isArray(row) ? (
+          <div className="form__row" key={i}>
+            {row.map(renderField)}
+          </div>
+        ) : (
+          renderField(row)
+        ),
+      )}
+      <label className="consent">
+        <input type="checkbox" name="consentimento" value="sim" />{" "}
         <span>
-          Concordo em enviar estes dados para a equipe da Anjos d&apos;Ajuda pelo WhatsApp, só para
-          tratar deste pedido. Veja a{" "}
-          <Link href="/privacidade" className="text-[#7E22CE] underline">
-            política de privacidade
-          </Link>
-          .
+          {consentText} <Link href="/privacidade">Política de privacidade</Link>.
         </span>
       </label>
-
       {error && (
-        <p role="alert" className="text-sm font-semibold text-[#B42318]">
+        <p className="form-status form-status--err" role="alert">
           {error}
         </p>
       )}
-
-      <button
-        type="submit"
-        className="inline-flex items-center justify-center rounded-lg px-6 py-3 font-bold bg-[#25D366] text-white hover:bg-[#1da851] transition-colors"
-      >
+      <button className="btn btn--primary btn--block" type="submit">
         {submitLabel}
       </button>
-      <p className="text-xs text-[#7C6B8E]" aria-live="polite">
+      <p className={sent ? "form-status form-status--ok" : "small muted"} role="status" style={{ margin: 0 }}>
         {sent
           ? "Abrimos o WhatsApp com sua mensagem pronta. Falta só tocar em enviar."
           : "O site não guarda estes dados: eles vão direto para o WhatsApp da ONG, e uma pessoa da equipe responde."}

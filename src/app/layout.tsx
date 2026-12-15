@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import "./anjos.css";
 import { CookieConsent } from "@/components/layout/CookieConsent";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -115,9 +116,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-[#FAF8FF] text-[#2D1A4A] antialiased">
+      <body className="min-h-full flex flex-col antialiased">
+        <a className="skip" href="#conteudo">Pular para o conteúdo</a>
         <Header />
-        <main className="flex-1">{children}</main>
+        <main id="conteudo" className="flex-1">{children}</main>
         <Footer />
         <WhatsAppFloat />
         <CookieConsent />

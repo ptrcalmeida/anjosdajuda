@@ -41,13 +41,13 @@ export function DonationWidget() {
   }
 
   return (
-    <div className="bg-white border border-[#E9D5FF] rounded-2xl p-8">
+    <div>
       {/* Tipo */}
-      <div className="flex rounded-xl border border-[#E9D5FF] mb-6 overflow-hidden">
+      <div className="flex rounded-xl border border-[#e7e2ec] mb-6 overflow-hidden">
         <button
           onClick={() => setRecurring(false)}
           className={`flex-1 py-3 text-sm font-bold transition-colors ${
-            !recurring ? "bg-[#7E22CE] text-white" : "bg-white text-[#7C6B8E] hover:bg-[#F3E8FF]"
+            !recurring ? "bg-[#5b2a86] text-white" : "bg-white text-[#6e6878] hover:bg-[#f4edfa]"
           }`}
         >
           Uma vez
@@ -55,7 +55,7 @@ export function DonationWidget() {
         <button
           onClick={() => setRecurring(true)}
           className={`flex-1 py-3 text-sm font-bold transition-colors ${
-            recurring ? "bg-[#7E22CE] text-white" : "bg-white text-[#7C6B8E] hover:bg-[#F3E8FF]"
+            recurring ? "bg-[#5b2a86] text-white" : "bg-white text-[#6e6878] hover:bg-[#f4edfa]"
           }`}
         >
           Todo mês
@@ -70,30 +70,30 @@ export function DonationWidget() {
             onClick={() => { setSelected(p.amount); setCustom(""); }}
             className={`flex flex-col items-start px-4 py-3 rounded-xl border text-left transition-colors ${
               !custom && selected === p.amount
-                ? "bg-[#F3E8FF] border-[#7E22CE]"
-                : "bg-white border-[#E9D5FF] hover:border-[#7E22CE]"
+                ? "bg-[#f4edfa] border-[#5b2a86]"
+                : "bg-white border-[#e7e2ec] hover:border-[#5b2a86]"
             }`}
           >
             <span className={`text-lg font-black leading-none mb-0.5 ${
-              !custom && selected === p.amount ? "text-[#7E22CE]" : "text-[#1A103C]"
+              !custom && selected === p.amount ? "text-[#5b2a86]" : "text-[#2e1446]"
             }`}>
               R${p.amount}
             </span>
-            <span className="text-xs text-[#7C6B8E]">{p.label}</span>
+            <span className="text-xs text-[#6e6878]">{p.label}</span>
           </button>
         ))}
       </div>
 
       {/* Custom amount */}
       <div className="relative mb-6">
-        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm text-[#7C6B8E] font-medium">R$</span>
+        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm text-[#6e6878] font-medium">R$</span>
         <input
           type="number"
           min={10}
           placeholder="Outro valor"
           value={custom}
           onChange={(e) => setCustom(e.target.value)}
-          className="w-full border border-[#E9D5FF] rounded-xl pl-10 pr-4 py-3 text-sm text-[#2D1A4A] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#7E22CE] transition-colors"
+          className="w-full border border-[#e7e2ec] rounded-xl pl-10 pr-4 py-3 text-sm text-[#1f1a26] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#5b2a86] transition-colors"
         />
       </div>
 
@@ -106,7 +106,7 @@ export function DonationWidget() {
       <button
         onClick={handleDonate}
         disabled={loading}
-        className="w-full py-4 rounded-xl font-black text-white bg-[#FF6B4A] hover:bg-[#E55530] disabled:opacity-60 transition-colors text-lg"
+        className="w-full py-4 rounded-[6px] font-bold text-white bg-[#5b2a86] hover:bg-[#43206a] disabled:opacity-60 transition-colors text-lg"
       >
         {loading
           ? "Aguarde..."
@@ -116,7 +116,7 @@ export function DonationWidget() {
       </button>
 
       {/* Payment methods note */}
-      <p className="text-xs text-[#7C6B8E] text-center mt-4">
+      <p className="text-xs text-[#6e6878] text-center mt-4">
         {recurring
           ? "Cartão nacional e internacional · Cancele quando quiser"
           : "Cartão nacional e internacional · PIX"}

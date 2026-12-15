@@ -1,49 +1,45 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect } from "react";
-import { X } from "lucide-react";
+import { useState, useSyncExternalStore } from "react";
+
+// Faixa de campanha: o mês é gerado automaticamente e o "fechar" vale só para o mês atual.
+function monthKey() {
+  const now = new Date();
+  return `urgency_bar_dismissed_${now.getFullYear()}_${now.getMonth()}`;
+}
+
+function monthName() {
+  const m = new Date().toLocaleString("pt-BR", { month: "long" });
+  return m.charAt(0).toUpperCase() + m.slice(1);
+}
+
+const noop = () => () => {};
 
 export function UrgencyBar() {
-  const [visible, setVisible] = useState(false);
-  const [month, setMonth] = useState("");
-  const [storageKey, setStorageKey] = useState("");
+  // No servidor a faixa não aparece; no navegador, só se ainda não foi fechada neste mês.
+  const dismissedBefore = useSyncExternalStore(noop, () => localStorage.getItem(monthKey()) === "1", () => true);
+  const month = useSyncExternalStore(noop, monthName, () => "");
+  const [closed, setClosed] = useState(false);
 
-  useEffect(() => {
-    const now = new Date();
-    const monthName = now.toLocaleString("pt-BR", { month: "long" });
-    const key = `urgency_bar_dismissed_${now.getFullYear()}_${now.getMonth()}`;
-    setMonth(monthName.charAt(0).toUpperCase() + monthName.slice(1));
-    setStorageKey(key);
-    if (!localStorage.getItem(key)) setVisible(true);
-  }, []);
+  if (dismissedBefore || closed) return null;
 
   function dismiss() {
-    localStorage.setItem(storageKey, "1");
-    setVisible(false);
+    localStorage.setItem(monthKey(), "1");
+    setClosed(true);
   }
 
-  if (!visible) return null;
-
   return (
-    <div className="bg-[#FF6B4A] text-white px-4 py-2.5 flex items-center justify-between gap-4">
-      <p className="text-sm font-semibold leading-tight">
-        <span className="font-black">⚡ {month} —</span>{" "}
-        cada doação garante que o próximo mutirão de castração aconteça.
-      </p>
-      <div className="flex items-center gap-3 shrink-0">
-        <Link
-          href="/doe"
-          className="text-sm font-black underline underline-offset-2 hover:no-underline whitespace-nowrap"
-        >
-          Doe Agora →
+    <div className="campaign-bar">
+      <div className="wrap campaign-bar__inner">
+        <p className="campaign-bar__text">
+          {month} — cada doação garante que o próximo mutirão de castração aconteça.
+        </p>
+        <Link className="campaign-bar__link" href="/doe">
+          Doe agora →
         </Link>
-        <button
-          onClick={dismiss}
-          aria-label="Fechar"
-          className="text-white/70 hover:text-white transition-colors"
-        >
-          <X className="w-4 h-4" />
+        <button className="campaign-bar__close" type="button" aria-label="Fechar aviso" onClick={dismiss}>
+          ×
         </button>
       </div>
     </div>

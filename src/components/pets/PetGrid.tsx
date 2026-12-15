@@ -1,80 +1,56 @@
 "use client";
 
 import { useState } from "react";
-import { PetCard, type Pet } from "./PetCard";
+import type { Pet } from "@/lib/pets";
+import { waLink } from "@/lib/site";
 
-type SpeciesFilter = "Todos" | "Cão" | "Gato";
-type GenderFilter = "Qualquer" | "Macho" | "Fêmea";
+/** Galeria com filtros. Os cartões chegam prontos do servidor (PetCard), um por animal, na mesma ordem. */
+export function PetGrid({ pets, cards }: { pets: Pet[]; cards: React.ReactNode[] }) {
+  const [species, setSpecies] = useState("");
+  const [gender, setGender] = useState("");
 
-export function PetGrid({ pets }: { pets: Pet[] }) {
-  const [species, setSpecies] = useState<SpeciesFilter>("Todos");
-  const [gender, setGender] = useState<GenderFilter>("Qualquer");
-
-  const filtered = pets.filter((p) => {
-    if (species !== "Todos" && p.species !== species) return false;
-    if (gender !== "Qualquer" && p.gender !== gender) return false;
-    return true;
-  });
+  const visible = pets.map((p) => (!species || p.species === species) && (!gender || p.gender === gender));
+  const count = visible.filter(Boolean).length;
 
   return (
-    <div>
-      {/* Filters */}
-      <div className="flex flex-wrap items-center gap-2 mb-10">
-        <div className="flex gap-2">
-          {(["Todos", "Cão", "Gato"] as SpeciesFilter[]).map((s) => (
-            <button
-              key={s}
-              onClick={() => setSpecies(s)}
-              className={[
-                "px-4 py-2 rounded-full text-sm font-semibold border-2 transition-colors cursor-pointer",
-                species === s
-                  ? "bg-[#7E22CE] border-[#7E22CE] text-white"
-                  : "border-[#E9D5FF] text-[#7C6B8E] hover:border-[#7E22CE] hover:text-[#7E22CE]",
-              ].join(" ")}
-            >
-              {s === "Todos" ? "Todos" : s === "Cão" ? "Cães" : "Gatos"}
-            </button>
-          ))}
+    <>
+      <div className="filters" role="group" aria-label="Filtrar animais">
+        <div>
+          <label htmlFor="f-especie">Espécie</label>
+          <select id="f-especie" value={species} onChange={(e) => setSpecies(e.target.value)}>
+            <option value="">Todas</option>
+            <option value="Cão">Cães</option>
+            <option value="Gato">Gatos</option>
+          </select>
         </div>
-
-        <div className="w-px h-6 bg-[#E9D5FF] mx-1" />
-
-        <div className="flex gap-2">
-          {(["Qualquer", "Macho", "Fêmea"] as GenderFilter[]).map((g) => (
-            <button
-              key={g}
-              onClick={() => setGender(g)}
-              className={[
-                "px-4 py-2 rounded-full text-sm font-semibold border-2 transition-colors cursor-pointer",
-                gender === g
-                  ? "bg-[#7E22CE] border-[#7E22CE] text-white"
-                  : "border-[#E9D5FF] text-[#7C6B8E] hover:border-[#7E22CE] hover:text-[#7E22CE]",
-              ].join(" ")}
-            >
-              {g}
-            </button>
-          ))}
+        <div>
+          <label htmlFor="f-sexo">Sexo</label>
+          <select id="f-sexo" value={gender} onChange={(e) => setGender(e.target.value)}>
+            <option value="">Todos</option>
+            <option value="Fêmea">Fêmea</option>
+            <option value="Macho">Macho</option>
+          </select>
         </div>
-
-        <span className="ml-auto text-sm text-[#7C6B8E]">
-          {filtered.length}{" "}
-          {filtered.length === 1 ? "animal" : "animais"}
-        </span>
+        <p className="filters__count" aria-live="polite">
+          {count} {count === 1 ? "animal" : "animais"}
+        </p>
       </div>
-
-      {/* Grid */}
-      {filtered.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((pet) => (
-            <PetCard key={pet.id} pet={pet} />
-          ))}
-        </div>
-      ) : (
-        <div className="text-center py-24 text-[#7C6B8E]">
-          <p className="text-lg font-semibold mb-2">Nenhum animal encontrado</p>
-          <p className="text-sm">Tente outros filtros.</p>
-        </div>
+      <div className="pet-grid">
+        {cards.map((card, i) => (
+          <div key={pets[i].id} style={{ display: visible[i] ? "contents" : "none" }}>
+            {card}
+          </div>
+        ))}
+      </div>
+      {count === 0 && (
+        <p className="empty">
+          Nenhum animal com esses filtros agora. Tente outra combinação ou{" "}
+          <a href={waLink("Olá! Procuro um animal para adotar com um perfil específico.")} target="_blank" rel="noopener noreferrer">
+            fale com a equipe
+          </a>
+          .
+        </p>
       )}
-    </div>
+    </>
   );
 }

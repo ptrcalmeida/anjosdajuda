@@ -2,22 +2,19 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PetsDestaque } from "@/components/blocks";
 import { AdoptButton } from "@/components/pets/AdoptButton";
-import type { Pet } from "@/components/pets/PetCard";
-import { petAge } from "@/components/pets/PetCard";
-import petsData from "@/data/pets.json";
-
-const pets = petsData as Pet[];
-const listed = pets.filter((p) => p.status === "available" || p.status === "fostered");
+import { listedPets, petAge } from "@/lib/pets";
+import { waLink } from "@/lib/site";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return listed.map((p) => ({ id: p.id }));
+  return listedPets.map((p) => ({ id: p.id }));
 }
 
 function findPet(id: string) {
-  return listed.find((p) => p.id === id);
+  return listedPets.find((p) => p.id === id);
 }
 
 export async function generateMetadata({ params }: PageProps<"/adote/[id]">): Promise<Metadata> {
@@ -43,50 +40,88 @@ export default async function PetPage({ params }: PageProps<"/adote/[id]">) {
   const pet = findPet(id);
   if (!pet) notFound();
 
+  const emProcesso = pet.status === "fostered";
   const facts = [
     ["Espécie", pet.species],
     ["Sexo", pet.gender],
     ["Idade", petAge(pet)],
-    ["Saúde", pet.neutered === false ? "Vacinado · castração pendente" : "Castrado · vacinado"],
+    ["Vacinação", "Vacinado"],
+    ["Castração", pet.neutered === false ? "Pendente" : "Castrado"],
+    ["Adoção", "Para todo o Brasil"],
   ];
 
   return (
-    <section className="py-12 md:py-20 px-4">
-      <div className="max-w-5xl mx-auto">
-        <nav aria-label="Caminho" className="text-sm text-[#7C6B8E] mb-6">
-          <Link href="/adote" className="hover:text-[#7E22CE]">
-            ← Todos os animais para adoção
-          </Link>
-        </nav>
-        <div className="grid gap-10 md:grid-cols-2 md:items-start">
-          <div className="relative aspect-square rounded-2xl overflow-hidden bg-[#F3E8FF]">
-            {pet.photo ? (
-              <Image src={pet.photo} alt={`Foto de ${pet.name}`} fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" priority />
-            ) : (
-              <span className="absolute inset-0 flex items-center justify-center text-9xl font-black text-[#7E22CE]/10">{pet.name[0]}</span>
-            )}
-          </div>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#7E22CE] mb-3">
-              {pet.status === "fostered" ? "Em processo de adoção" : "Disponível para adoção"}
-            </p>
-            <h1 className="text-4xl md:text-5xl font-black text-[#1A103C] mb-6">{pet.name}</h1>
-            <dl className="grid grid-cols-2 gap-3 mb-6">
-              {facts.map(([k, v]) => (
-                <div key={k} className="rounded-xl border border-[#E9D5FF] bg-white p-3">
-                  <dt className="text-xs text-[#7C6B8E]">{k}</dt>
-                  <dd className="font-bold text-[#1A103C]">{v}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="text-[#2D1A4A] leading-relaxed mb-8 whitespace-pre-line">{pet.description}</p>
-            <AdoptButton petId={pet.id} petName={pet.name} />
-            <p className="text-xs text-[#7C6B8E] mt-3">
-              A adoção é gratuita e responsável: conversa com a equipe, termo de adoção e acompanhamento.
-            </p>
+    <>
+      <section className="section">
+        <div className="wrap">
+          <nav className="breadcrumb" aria-label="Você está em">
+            <Link href="/adote">Adoção</Link> › {pet.name}
+          </nav>
+          <div className="pet-page">
+            <div className="pet-page__img">
+              {pet.photo && (
+                <Image src={pet.photo} alt={`Foto de ${pet.name}`} width={828} height={1035} priority sizes="(max-width: 760px) 100vw, 50vw" />
+              )}
+            </div>
+            <div>
+              <span className={`badge ${emProcesso ? "badge--warn" : "badge--ok"}`}>
+                {emProcesso ? "Em processo de adoção" : "Disponível para adoção"}
+              </span>
+              <h1 style={{ marginTop: 12 }}>{pet.name}</h1>
+              <p className="lead" style={{ whiteSpace: "pre-line" }}>
+                {pet.description}
+              </p>
+              <dl className="pet-facts">
+                {facts.map(([k, v]) => (
+                  <div key={k}>
+                    <dt>{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              {emProcesso ? (
+                <>
+                  <p className="notice" style={{ marginBottom: 16 }}>
+                    {pet.name} está em processo de adoção. Se não der certo, volta para a galeria.
+                  </p>
+                  <a
+                    className="btn btn--ghost"
+                    href={waLink(`Olá! Vi que ${pet.name} está em processo de adoção. Quero ficar na lista caso não dê certo.`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Avise-me se ficar disponível
+                  </a>
+                </>
+              ) : (
+                <>
+                  <div className="btn-row">
+                    <AdoptButton petId={pet.id} petName={pet.name} />
+                  </div>
+                  <p className="small muted" style={{ marginTop: 12 }}>
+                    O contato abre o WhatsApp com uma pessoa da equipe. Adoção gratuita e responsável, com termo de
+                    adoção e acompanhamento.
+                  </p>
+                </>
+              )}
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section className="section section--tint" aria-labelledby="t-outros">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="t-outros">Outros animais esperando um lar</h2>
+          </div>
+          <PetsDestaque limit={4} exclude={pet.id} />
+          <p style={{ marginTop: 24 }}>
+            <Link className="btn btn--ghost" href="/adote">
+              Ver todos
+            </Link>
+          </p>
+        </div>
+      </section>
+    </>
   );
 }

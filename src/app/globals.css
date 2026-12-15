@@ -1,51 +1,20 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Brand palette — roxo/violeta baseado no logo da ONG */
-  --color-primary:       #7E22CE;
-  --color-primary-dark:  #6B21A8;
-  --color-primary-mid:   #9333EA;
-  --color-primary-light: #F3E8FF;
-  --color-donate:        #FF6B4A;
-  --color-donate-dark:   #E55530;
-  --color-dark:          #1A103C;
-  --color-heading:       #1A103C;
-  --color-text:          #2D1A4A;
-  --color-muted:         #7C6B8E;
-  --color-bg:            #FAF8FF;
-  --color-border:        #E9D5FF;
-  --color-accent:        #C084FC;
+  /* Paleta da logomarca oficial (ver anjos.css) */
+  --color-roxo-900: #2e1446;
+  --color-roxo-800: #43206a;
+  --color-roxo-700: #5b2a86;
+  --color-roxo-600: #7a35a8;
+  --color-roxo-500: #9150c0;
+  --color-lilas-300: #d4b8ea;
+  --color-lilas-200: #e6d6f4;
+  --color-lilas-100: #f4edfa;
+  --color-lilas-50: #faf7fd;
+  --color-ink: #1f1a26;
+  --color-ink-2: #4a4453;
+  --color-ink-3: #6e6878;
+  --color-line: #e7e2ec;
 
-  /* Font */
   --font-sans: var(--font-jakarta);
-}
-
-/* Base */
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background-color: #FAF8FF;
-  color: #2D1A4A;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-
-/* Focus ring */
-:focus-visible {
-  outline: 2px solid #7E22CE;
-  outline-offset: 2px;
-}
-
-/* Image defaults */
-img {
-  max-width: 100%;
-  height: auto;
-  display: block;
 }

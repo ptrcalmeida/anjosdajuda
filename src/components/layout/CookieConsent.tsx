@@ -79,31 +79,16 @@ export function CookieConsent() {
       )}
 
       {open && (
-        <div
-          role="dialog"
-          aria-live="polite"
-          aria-label="Aviso de cookies"
-          className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-2xl rounded-2xl border border-[#E9D5FF] bg-white p-5 shadow-2xl md:bottom-5"
-        >
-          <p className="text-sm text-[#2D1A4A] leading-relaxed mb-4">
-            Usamos cookies do Google Analytics e do Google Ads para entender como o site é usado e
-            medir nossas campanhas. Eles só são ativados se você aceitar.{" "}
-            <Link href="/privacidade" className="text-[#7E22CE] underline">
-              Saiba mais
-            </Link>
-            .
+        <div className="cookie" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
+          <p>
+            Usamos cookies do Google Analytics e do Google Ads só com sua permissão, para entender como o
+            site é usado e medir nossas campanhas. <Link href="/privacidade">Saiba mais</Link>.
           </p>
-          <div className="flex flex-col-reverse sm:flex-row gap-2 sm:justify-end">
-            <button
-              onClick={() => decide("recusado")}
-              className="rounded-lg px-5 py-2.5 text-sm font-bold border-2 border-[#E9D5FF] text-[#7C6B8E] hover:border-[#7E22CE] hover:text-[#7E22CE] transition-colors"
-            >
+          <div className="cookie__actions">
+            <button type="button" className="btn btn--ghost btn--sm" onClick={() => decide("recusado")}>
               Recusar
             </button>
-            <button
-              onClick={() => decide("aceito")}
-              className="rounded-lg px-5 py-2.5 text-sm font-bold bg-[#7E22CE] text-white hover:bg-[#6B21A8] transition-colors"
-            >
+            <button type="button" className="btn btn--primary btn--sm" onClick={() => decide("aceito")}>
               Aceitar
             </button>
           </div>

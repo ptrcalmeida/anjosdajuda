@@ -1,106 +1,96 @@
 import type { Metadata } from "next";
-import { MapPin, Phone, Mail } from "lucide-react";
+import Link from "next/link";
+import { ContatoForm } from "@/components/forms/Forms";
+import { waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contato — Anjos d'Ajuda, Arraial d'Ajuda (BA)",
   description:
-    "Entre em contato com a Anjos d'Ajuda. Adoção, doação, voluntariado ou denúncia de maus-tratos — estamos no WhatsApp e por e-mail.",
+    "Fale com a ONG Anjos d'Ajuda pelo WhatsApp (73) 99921-4880, e-mail ou Instagram. Castração, adoção, doação, voluntariado, parcerias e denúncias de maus-tratos.",
+  alternates: { canonical: "/contato" },
 };
 
-const reasons = [
-  {
-    label: "Quero adotar um animal",
-    href: "https://wa.me/5573999214880?text=Olá%2C%20gostaria%20de%20adotar%20um%20animal%20da%20Anjos%20d'Ajuda",
-  },
-  { label: "Quero fazer uma doação", href: "/doe" },
-  {
-    label: "Quero me voluntariar",
-    href: "https://wa.me/5573999214880?text=Olá%2C%20gostaria%20de%20me%20voluntariar%20na%20Anjos%20d'Ajuda",
-  },
-  {
-    label: "Quero denunciar maus-tratos",
-    href: "https://wa.me/5573999214880?text=Olá%2C%20quero%20denunciar%20um%20caso%20de%20maus-tratos",
-  },
-  { label: "Outra dúvida", href: "mailto:anjosdajuda@gmail.com" },
-];
+const WA = (text: string) => ({ href: waLink(text), target: "_blank", rel: "noopener noreferrer" });
 
 export default function ContatoPage() {
   return (
     <>
-      <section className="bg-white py-20 px-4 border-b border-[#E9D5FF]">
-        <div className="max-w-3xl mx-auto">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#7E22CE] mb-3">
-            Fale conosco
-          </p>
-          <h1 className="text-4xl md:text-5xl font-black text-[#1A103C] mb-5">
-            Contato
-          </h1>
-          <p className="text-lg text-[#7C6B8E] leading-relaxed max-w-xl">
-            Respondemos pelo WhatsApp e por e-mail. Escolha abaixo o que se
-            encaixa melhor na sua situação.
+      <section className="page-hero">
+        <div className="wrap">
+          <span className="eyebrow">Fale conosco</span>
+          <h1>Como podemos ajudar?</h1>
+          <p className="lead">
+            O atendimento é feito por pessoas da equipe, pelo WhatsApp e por e-mail. Escolha o assunto e a mensagem já
+            chega pronta.
           </p>
         </div>
       </section>
 
-      <section className="bg-[#FAF8FF] py-16 px-4">
-        <div className="max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
-          {/* Quick links */}
-          <div>
-            <h2 className="text-xl font-black text-[#1A103C] mb-5">
-              Como posso ajudar?
-            </h2>
-            <div className="flex flex-col gap-3">
-              {reasons.map((r) => (
-                <a
-                  key={r.label}
-                  href={r.href}
-                  target={r.href.startsWith("http") ? "_blank" : undefined}
-                  rel={
-                    r.href.startsWith("http")
-                      ? "noopener noreferrer"
-                      : undefined
-                  }
-                  className="flex items-center justify-between bg-white border border-[#E9D5FF] rounded-xl px-5 py-4 text-sm font-semibold text-[#2D1A4A] hover:border-[#7E22CE] hover:text-[#7E22CE] transition-colors group"
-                >
-                  {r.label}
-                  <span className="text-[#7C6B8E] group-hover:text-[#7E22CE] transition-colors">
-                    →
-                  </span>
-                </a>
-              ))}
-            </div>
+      <section className="section" aria-label="Assuntos">
+        <div className="wrap">
+          <div className="cols cols--3">
+            <a className="card card--link" {...WA("Olá! Quero inscrever meu animal no próximo mutirão de castração.")}>
+              <h3>Castrar meu animal</h3>
+              <p className="muted">Inscrição nos mutirões de castração.</p>
+              <span className="arrow-link">WhatsApp</span>
+            </a>
+            <a className="card card--link" {...WA("Olá, gostaria de adotar um animal da Anjos d'Ajuda.")}>
+              <h3>Adotar</h3>
+              <p className="muted">Dúvidas sobre um animal ou sobre o processo.</p>
+              <span className="arrow-link">WhatsApp</span>
+            </a>
+            <Link className="card card--link" href="/apadrinhamento#interesse">
+              <h3>Empresa parceira</h3>
+              <p className="muted">Apadrinhamento PET ou doação de ração.</p>
+              <span className="arrow-link">Formulário</span>
+            </Link>
+            <Link className="card card--link" href="/doe">
+              <h3>Doar</h3>
+              <p className="muted">PIX, cartão ou transferência internacional.</p>
+              <span className="arrow-link">Página de doação</span>
+            </Link>
+            <a className="card card--link" {...WA("Olá, gostaria de me voluntariar na Anjos d'Ajuda.")}>
+              <h3>Ser voluntário</h3>
+              <p className="muted">Mutirões, lar temporário, transporte, escolas.</p>
+              <span className="arrow-link">WhatsApp</span>
+            </a>
+            <a className="card card--link" {...WA("Olá, quero denunciar um caso de maus-tratos.")}>
+              <h3>Denunciar maus-tratos</h3>
+              <p className="muted">Maus-tratos são crime. Denuncie também à polícia.</p>
+              <span className="arrow-link">WhatsApp</span>
+            </a>
           </div>
+        </div>
+      </section>
 
-          {/* Contact info */}
+      <section className="section section--tint" aria-labelledby="t-canais">
+        <div className="wrap split split--top">
           <div>
-            <h2 className="text-xl font-black text-[#1A103C] mb-5">
-              Onde nos encontrar
-            </h2>
-            <div className="flex flex-col gap-4">
-              <div className="flex items-start gap-3 text-sm text-[#7C6B8E]">
-                <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-[#7E22CE]" />
-                <span>Arraial d&apos;Ajuda, Bahia</span>
-              </div>
-              <a
-                href="https://wa.me/5573999214880"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 text-sm text-[#7C6B8E] hover:text-[#7E22CE] transition-colors"
-              >
-                <Phone className="w-4 h-4 shrink-0 text-[#7E22CE]" />
-                +55 73 99921-4880 (WhatsApp)
-              </a>
-              <a
-                href="mailto:anjosdajuda@gmail.com"
-                className="flex items-center gap-3 text-sm text-[#7C6B8E] hover:text-[#7E22CE] transition-colors"
-              >
-                <Mail className="w-4 h-4 shrink-0 text-[#7E22CE]" />
-                anjosdajuda@gmail.com
-              </a>
-              <p className="pt-2 text-xs text-[#7C6B8E]">
-                CNPJ: 20.699.396/0001-14
-              </p>
-            </div>
+            <h2 id="t-canais">Canais oficiais</h2>
+            <ul className="checklist">
+              <li>
+                <strong>WhatsApp:</strong> <a {...WA("Olá! Vim pelo site da Anjos d'Ajuda.")}>(73) 99921-4880</a>
+              </li>
+              <li>
+                <strong>E-mail:</strong> <a href="mailto:anjosdajuda@gmail.com">anjosdajuda@gmail.com</a>
+              </li>
+              <li>
+                <strong>Instagram:</strong>{" "}
+                <a href="https://www.instagram.com/anjosdajuda_arraial/" target="_blank" rel="noopener noreferrer">
+                  @anjosdajuda_arraial
+                </a>
+              </li>
+              <li>
+                <strong>Local:</strong> Arraial d&apos;Ajuda, Porto Seguro — BA
+              </li>
+            </ul>
+            <p className="muted small">
+              A ONG não tem sede aberta ao público. Os mutirões acontecem em locais divulgados a cada edição.
+            </p>
+          </div>
+          <div className="form-card">
+            <h3>Enviar mensagem</h3>
+            <ContatoForm />
           </div>
         </div>
       </section>
