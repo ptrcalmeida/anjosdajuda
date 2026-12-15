@@ -11,31 +11,6 @@
     "featured": true
   },
   {
-    "id": "maggie",
-    "name": "Maggie",
-    "species": "Cão",
-    "gender": "Fêmea",
-    "age": null,
-    "neutered": false,
-    "description": "Maggie acabou de ser mãe. Pequena, caramelo, com aquele jeito alerta de quem cuida de tudo e de todos — ela chegou com o bandana vermelho e conquistou todo mundo na hora. Agora que seus filhotes estão sendo cuidados, é a vez dela encontrar um lar à altura de tanta dedicação.",
-    "photo": "/pets/rosa.jpg",
-    "status": "available",
-    "featured": true
-  },
-  {
-    "id": "margarida",
-    "name": "Margarida",
-    "species": "Cão",
-    "gender": "Fêmea",
-    "age": null,
-    "age_label": "7 meses",
-    "neutered": true,
-    "description": "Margarida é pequena de tamanho mas enorme de coração. Com apenas 7 meses, já aprendeu que o lugar mais gostoso do mundo é o colo de alguém. Brincalhona e carinhosa, ela ama todo mundo — pessoas, outros bichos, qualquer criatura que apareça. Está vacinada, castrada e saudável, pronta pra encher uma nova família de amor.",
-    "photo": "/pets/margarida.jpg",
-    "status": "available",
-    "featured": true
-  },
-  {
     "id": "lobinho",
     "name": "Lobinho",
     "species": "Cão",
@@ -156,17 +131,6 @@
     "description": "O nome diz tudo. Lindinha é esbelta, elegante, preta com um toque branco no peito — e docinha do jeito que só cachorro resgatado sabe ser. Castrada.",
     "photo": "/pets/lindinha.jpg",
     "status": "adopted",
-    "featured": false
-  },
-  {
-    "id": "pipa",
-    "name": "Pipa",
-    "species": "Cão",
-    "gender": "Fêmea",
-    "age": null,
-    "description": "Com as orelhas que parecem querer voar, Pipa é leve, curiosa e cheia de graça. Branca com manchas pretas, ela veio das ruas de Arraial d'Ajuda e traz só leveza onde chega. Castrada.",
-    "photo": "/pets/pipa.jpg",
-    "status": "available",
     "featured": false
   },
   {

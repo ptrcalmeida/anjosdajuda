@@ -17,8 +17,8 @@ Stack: Next.js 16.2.1 + TypeScript + Tailwind CSS v4 + Stripe.
 - `status` values: `"available"` | `"adopted"` | `"fostered"` — only `"available"` shows in gallery
 - `neutered: false` shows "Castração: Pendente" on the pet page (`/adote/[id]`) instead of "Castrado"
 - `age_label` overrides the age number display (e.g. "2 meses", "filhote")
-- 66 pets in pets.json (2026-12-14), 22 available. Recently adopted: Forte + Nina (2026-11-11), Esperança + Gengibre + Mel + Bibi + Munchkin (2026-11-11), Amora (2026-11-10), Dalila + Pretinha + gatos filhotes (2026-10-09), Nala + 6 litter puppies (2026-10-05), Rapunzel (2026-08-20), Ursa + Pimenta (2026-08-02). Earlier: Lobinho, Pérola, Carambola, Coco, Açafrão, Âmbar, Fumaça, Pitanga, Tinta, Noite, Sombra, Flocos, Preta x2. Bento & Faísca → adopted (2026-06-22). Rosa renamed to Maggie. Farofa gender corrected to Fêmea. Margarida added 2026-11-10 (7 meses, pequeno porte, castrada).
-- Home shows 4 available pets: `featured: true` first (file order: Farofa, Maggie, Margarida), then the rest
+- 63 pets in pets.json (2026-12-15), 19 available. Removed from the site on 2026-12-15 at the ONG's request: Maggie, Pipa, Margarida (deleted, not marked adopted). Recently adopted: Forte + Nina (2026-11-11), Esperança + Gengibre + Mel + Bibi + Munchkin (2026-11-11), Amora (2026-11-10), Dalila + Pretinha + gatos filhotes (2026-10-09), Nala + 6 litter puppies (2026-10-05), Rapunzel (2026-08-20), Ursa + Pimenta (2026-08-02). Earlier: Lobinho, Pérola, Carambola, Coco, Açafrão, Âmbar, Fumaça, Pitanga, Tinta, Noite, Sombra, Flocos, Preta x2. Bento & Faísca → adopted (2026-06-22). Rosa renamed to Maggie. Farofa gender corrected to Fêmea. Margarida added 2026-11-10 (7 meses, pequeno porte, castrada).
+- Home shows 4 available pets: `featured: true` first (currently Farofa), then the rest in file order
 - Filhotes share group photo until individual photos are available — update photo field when new shots come in
 - Pet photos served from: `public/pets/`
 - Story/ONG photos served from: `public/story/`
