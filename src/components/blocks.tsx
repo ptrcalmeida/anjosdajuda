@@ -280,7 +280,7 @@ export function Stats() {
 
 export function Depoimentos() {
   return (
-    <div className="cols cols--3">
+    <div className={`cols ${site.depoimentos.length % 2 === 0 ? "cols--2" : "cols--3"}`}>
       {site.depoimentos.map((q, i) => (
         <blockquote className="quote" key={i}>
           <p>“{q.texto}”</p>

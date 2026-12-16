@@ -58,11 +58,28 @@ export default async function PetPage({ params }: PageProps<"/adote/[id]">) {
             <Link href="/adote">Adoção</Link> › {pet.name}
           </nav>
           <div className="pet-page">
-            <div className="pet-page__img">
-              {pet.photo && (
-                <Image src={pet.photo} alt={`Foto de ${pet.name}`} width={828} height={1035} priority sizes="(max-width: 760px) 100vw, 50vw" />
-              )}
-            </div>
+            {pet.photos?.length && pet.photo ? (
+              <div className="pet-page__fotos">
+                {[pet.photo, ...pet.photos].map((src, i) => (
+                  <div className="pet-page__img" key={src}>
+                    <Image
+                      src={src}
+                      alt={`Foto ${i + 1} de ${pet.name}`}
+                      width={828}
+                      height={828}
+                      priority={i === 0}
+                      sizes="(max-width: 860px) 50vw, 25vw"
+                    />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="pet-page__img">
+                {pet.photo && (
+                  <Image src={pet.photo} alt={`Foto de ${pet.name}`} width={828} height={1035} priority sizes="(max-width: 760px) 100vw, 50vw" />
+                )}
+              </div>
+            )}
             <div>
               <span className={`badge ${emProcesso ? "badge--warn" : "badge--ok"}`}>
                 {emProcesso ? "Em processo de adoção" : "Disponível para adoção"}

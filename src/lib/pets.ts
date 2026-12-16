@@ -12,6 +12,8 @@ export interface Pet {
   vaccinated?: boolean | null;
   description: string;
   photo: string | null;
+  /** Fotos extras, mostradas só na página do animal (ex.: irmãos no mesmo anúncio). */
+  photos?: string[];
   status: string;
   featured: boolean;
 }

@@ -247,6 +247,8 @@ ol { list-style: decimal; }
 .pet-page { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 60px); align-items: start; }
 .pet-page__img { border-radius: var(--radius); overflow: hidden; background: var(--lilas-100); }
 .pet-page__img img { width: 100%; max-height: 640px; object-fit: cover; }
+.pet-page__fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pet-page__fotos img { aspect-ratio: 1; height: auto; }
 .pet-facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border: 1px solid var(--line); border-radius: var(--radius); margin: 20px 0 24px; overflow: hidden; }
 .pet-facts div { padding: 12px 16px; border-bottom: 1px solid var(--line); }
 .pet-facts div:nth-child(odd) { border-right: 1px solid var(--line); }
