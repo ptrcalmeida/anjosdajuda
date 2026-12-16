@@ -394,3 +394,19 @@ a.partner:hover { border-color: var(--lilas-300); box-shadow: 0 6px 18px rgba(46
 @media (max-width: 760px) { .values { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 480px) { .values { grid-template-columns: 1fr; } }
 }
+
+@layer components {
+  /* Balanço anual de castrações */
+  .balanco { display: grid; grid-template-columns: minmax(220px, 1fr) 2fr; gap: 40px; align-items: start; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; }
+  .balanco__total { border-top: 4px solid var(--roxo-600); padding-top: 18px; }
+  .balanco__num { display: block; font-size: clamp(3rem, 7vw, 4.6rem); font-weight: 800; color: var(--roxo-800); line-height: 1; }
+  .balanco__label { display: block; font-weight: 700; color: var(--roxo-900); font-size: 1.1rem; margin-top: 8px; line-height: 1.35; }
+  .balanco__intro { font-weight: 600; margin: 0 0 14px; }
+  .balanco__list { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 14px; }
+  .balanco__row { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+  .balanco__row strong { color: var(--roxo-800); }
+  .balanco__row a { color: var(--roxo-700); font-weight: 600; word-break: break-word; }
+  .balanco__list .progress { margin: 6px 0 0; height: 8px; }
+  .balanco__meta { font-weight: 700; color: var(--roxo-700); margin: 0 0 6px; }
+  @media (max-width: 760px) { .balanco { grid-template-columns: 1fr; gap: 24px; padding: 22px; } }
+}

@@ -3,11 +3,13 @@
 // Formulários do site. Nenhum guarda dados: todos abrem o WhatsApp da ONG com a
 // mensagem pronta (o número de quem envia já chega junto, por isso não é pedido).
 import { WhatsAppForm } from "@/components/ui/WhatsAppForm";
+import { WHATSAPP_MUTIRAO } from "@/lib/site";
 
 export function PreInscricaoForm() {
   return (
     <WhatsAppForm
       id="pre-inscricao-mutirao"
+      numero={WHATSAPP_MUTIRAO}
       intro="Olá! Quero fazer a pré-inscrição no mutirão de castração da Anjos d'Ajuda."
       submitLabel="Enviar pré-inscrição"
       consentText="Autorizo a ONG Anjos d'Ajuda a usar estes dados apenas para organizar o mutirão e falar comigo."

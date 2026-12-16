@@ -2,10 +2,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { proximosMutiroes, mutiroesRealizados, meta, type Mutirao } from "@/lib/mutiroes";
-import { brl, CUSTO_CASTRACAO, waLink } from "@/lib/site";
+import { brl, CUSTO_CASTRACAO, waLink, WHATSAPP_MUTIRAO } from "@/lib/site";
 import { featuredPets, petMeta, type Pet } from "@/lib/pets";
 import site from "@/data/site.json";
 import parceiros from "@/data/parceiros.json";
+import balanco from "@/data/balanco.json";
+import castracao from "@/data/castracao.json";
 
 const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 
@@ -61,7 +63,7 @@ function MutiraoCard({ m }: { m: Mutirao }) {
         {m.situacao === "esgotadas" ? (
           <a
             className="btn btn--ghost"
-            href={waLink(`Olá! Quero entrar na lista de espera do mutirão de ${dataCurta(m.data)}.`)}
+            href={waLink(`Olá! Quero entrar na lista de espera do mutirão de ${dataCurta(m.data)}.`, WHATSAPP_MUTIRAO)}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -116,7 +118,7 @@ export function MetaMutirao() {
         {meta.titulo || "Próximo mutirão"}
       </p>
       <p style={{ fontSize: "1.35rem", fontWeight: 800, color: "var(--roxo-900)", margin: "4px 0 0" }}>
-        Meta: {brl(meta.valor_meta)} = {Math.round(meta.valor_meta / CUSTO_CASTRACAO)} castrações
+        Meta: {brl(meta.valor_meta)}
       </p>
       {meta.valor_arrecadado > 0 ? (
         <>
@@ -129,7 +131,7 @@ export function MetaMutirao() {
         </>
       ) : (
         <p className="small muted" style={{ margin: "6px 0 0" }}>
-          {brl(CUSTO_CASTRACAO)} financiam 1 castração.
+          {brl(CUSTO_CASTRACAO)} castram um gato no mutirão; cães, a partir de R$ 260.
         </p>
       )}
     </div>
@@ -179,6 +181,79 @@ export function ResultadosMutiroes() {
         </table>
       </div>
     </>
+  );
+}
+
+function comPerfis(texto: string, perfis: string[]) {
+  return texto.split(/\{(\d)\}/).map((parte, i) =>
+    i % 2 === 1 ? (
+      <a key={i} href={`https://www.instagram.com/${perfis[Number(parte)]}/`} target="_blank" rel="noopener noreferrer">
+        @{perfis[Number(parte)]}
+      </a>
+    ) : (
+      parte
+    ),
+  );
+}
+
+/** Balanço anual de castrações (src/data/balanco.json), como a ONG publicou. */
+export function BalancoAno() {
+  const max = Math.max(...balanco.frentes.map((f) => f.quantidade));
+  return (
+    <div className="balanco">
+      <div className="balanco__total">
+        <span className="balanco__num">{balanco.total.toLocaleString("pt-BR")}</span>
+        <span className="balanco__label">{balanco.titulo}</span>
+      </div>
+      <div>
+        <p className="balanco__intro">Através da ONG Anjos d&apos;Ajuda foram castrados:</p>
+        <ul className="balanco__list">
+          {balanco.frentes.map((f) => (
+            <li key={f.texto}>
+              <div className="balanco__row">
+                <strong>{f.quantidade.toLocaleString("pt-BR")} animais</strong>
+                <span>{comPerfis(f.texto, f.perfis)}</span>
+              </div>
+              <div className="progress" aria-hidden="true">
+                <span style={{ width: `${Math.round((f.quantidade / max) * 100)}%` }} />
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p className="balanco__meta">{balanco.meta_proximo_ano}</p>
+        <p className="small muted" style={{ margin: 0 }}>
+          {balanco.gratidao}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/** Tabela de custos da castração (src/data/castracao.json → custos). */
+export function CustosCastracao() {
+  return (
+    <div className="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Animal</th>
+            <th>No mutirão</th>
+            <th>Na clínica</th>
+          </tr>
+        </thead>
+        <tbody>
+          {castracao.custos.map((c) => (
+            <tr key={c.animal}>
+              <td>
+                <strong>{c.animal}</strong>
+              </td>
+              <td>{c.mutirao}</td>
+              <td>{c.clinica}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

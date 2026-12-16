@@ -8,6 +8,18 @@
     "A equipe confirma sua vaga pelo WhatsApp e envia as orientações de preparo e de pós-operatório.",
     "No dia do mutirão, siga as orientações recebidas e chegue no horário combinado."
   ],
+  "custos": [
+    {
+      "animal": "Gatos e gatas",
+      "mutirao": "R$ 190",
+      "clinica": "R$ 210 (gato) · R$ 240 (gata)"
+    },
+    {
+      "animal": "Cães e cadelas",
+      "mutirao": "A partir de R$ 260, conforme o peso",
+      "clinica": "A partir de R$ 350"
+    }
+  ],
   "faq": [
     {
       "pergunta": "Por que a castração é a principal frente da ONG?",
@@ -23,7 +35,7 @@
     },
     {
       "pergunta": "Quanto custa uma castração para a ONG?",
-      "resposta": "Cada castração custa cerca de R$ 190 para a ONG. É por isso que cada doação e cada empresa apadrinhadora fazem diferença direta no número de animais atendidos."
+      "resposta": "Depende da espécie, do sexo e do local. No mutirão, a castração de gatos e gatas custa R$ 190, e a de cães e cadelas, a partir de R$ 260, conforme o peso. Nas clínicas parceiras, custa R$ 210 para gatos, R$ 240 para gatas e a partir de R$ 350 para cães. É por isso que cada doação e cada empresa apadrinhadora fazem diferença direta no número de animais atendidos."
     },
     {
       "pergunta": "A castração muda o comportamento do animal?",
@@ -31,7 +43,7 @@
     },
     {
       "pergunta": "Não tenho animal. Como posso ajudar os mutirões?",
-      "resposta": "Você pode doar (R$ 190 financiam uma castração), ser voluntário ou indicar a empresa onde trabalha para o Apadrinhamento PET."
+      "resposta": "Você pode doar (R$ 190 castram um gato no mutirão), ser voluntário ou indicar a empresa onde trabalha para o Apadrinhamento PET."
     }
   ]
 }

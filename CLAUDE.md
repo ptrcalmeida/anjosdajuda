@@ -17,7 +17,7 @@ Stack: Next.js 16.2.1 + TypeScript + Tailwind CSS v4 + Stripe.
 - `status` values: `"available"` | `"adopted"` | `"fostered"` — only `"available"` shows in gallery
 - `neutered: false` shows "Castração: Pendente" on the pet page (`/adote/[id]`) instead of "Castrado"
 - `age_label` overrides the age number display (e.g. "2 meses", "filhote")
-- 69 pets in pets.json (2026-12-15), 24 available. Raiz adopted 2026-12-15. Added 2026-12-15 (top of the file): Nêgo, Raiz, Shakira, Boy, Mel (id `mel-2`, adult — `mel` is the adopted puppy), Pretona. Pet page facts agree with gender (Castrada/Vacinada for Fêmea). Removed from the site on 2026-12-15 at the ONG's request: Maggie, Pipa, Margarida (deleted, not marked adopted). Recently adopted: Forte + Nina (2026-11-11), Esperança + Gengibre + Mel + Bibi + Munchkin (2026-11-11), Amora (2026-11-10), Dalila + Pretinha + gatos filhotes (2026-10-09), Nala + 6 litter puppies (2026-10-05), Rapunzel (2026-08-20), Ursa + Pimenta (2026-08-02). Earlier: Lobinho, Pérola, Carambola, Coco, Açafrão, Âmbar, Fumaça, Pitanga, Tinta, Noite, Sombra, Flocos, Preta x2. Bento & Faísca → adopted (2026-06-22). Rosa renamed to Maggie. Farofa gender corrected to Fêmea. Margarida added 2026-11-10 (7 meses, pequeno porte, castrada).
+- 68 pets in pets.json (2026-12-16), 23 available. Raiz adopted 2026-12-15. 2026-12-16: the old Farofa was deleted at the ONG's request; Griselda was the real Farofa, so she now has id/name `farofa` (photo still `/pets/griselda.jpg`, `featured: true`). Added 2026-12-15 (top of the file): Nêgo, Raiz, Shakira, Boy, Mel (id `mel-2`, adult — `mel` is the adopted puppy), Pretona. Pet page facts agree with gender (Castrada/Vacinada for Fêmea). Removed from the site on 2026-12-15 at the ONG's request: Maggie, Pipa, Margarida (deleted, not marked adopted). Recently adopted: Forte + Nina (2026-11-11), Esperança + Gengibre + Mel + Bibi + Munchkin (2026-11-11), Amora (2026-11-10), Dalila + Pretinha + gatos filhotes (2026-10-09), Nala + 6 litter puppies (2026-10-05), Rapunzel (2026-08-20), Ursa + Pimenta (2026-08-02). Earlier: Lobinho, Pérola, Carambola, Coco, Açafrão, Âmbar, Fumaça, Pitanga, Tinta, Noite, Sombra, Flocos, Preta x2. Bento & Faísca → adopted (2026-06-22). Rosa renamed to Maggie. Farofa gender corrected to Fêmea. Margarida added 2026-11-10 (7 meses, pequeno porte, castrada).
 - Home shows 4 available pets: `featured: true` first (currently Farofa), then the rest in file order
 - Filhotes share group photo until individual photos are available — update photo field when new shots come in
 - Pet photos served from: `public/pets/`
@@ -49,9 +49,20 @@ Stack: Next.js 16.2.1 + TypeScript + Tailwind CSS v4 + Stripe.
 - Env vars: `STRIPE_SECRET_KEY` (server), `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` (client)
 - Success redirect: `/doe/sucesso`
 
-## Donation pricing anchors
+## Donation pricing anchors (ONG, 2026-12)
 - R$50 = 1 vacina antirrábica
-- R$190 = 1 castração completa
+- R$190 = castração de 1 gato/gata no mutirão (clínica: R$210 gato, R$240 gata)
+- R$260 = castração de cão no mutirão, "a partir de", conforme o peso (clínica: a partir de R$350)
+- Never write "R$190 = 1 castração" without saying it is for cats; the cost table lives in `castracao.json → custos` (`CustosCastracao` block on /castracao)
+- Donation presets (DonationWidget + site.json valores): 50, 190, 260, 500
+
+## Balanço anual
+- `src/data/balanco.json` → `BalancoAno` block on /castracao#resultados and /transparencia; home Impacto links to it
+- 2026 as posted by the ONG: total 658, but the four fronts (521 + 198 + 63 + 54) sum to 836 — published as given; ask the ONG before changing either number
+
+## WhatsApp numbers
+- ONG general: `WHATSAPP` 5573999214880 (`src/lib/site.ts`)
+- Mutirão pre-registration form, "Inscrever pelo WhatsApp" button and waiting list: `WHATSAPP_MUTIRAO` 5573982248902 (`waLink(text, numero)`)
 
 ## ONG mission hierarchy (important for copy)
 1. Castração e esterilização — primary focus

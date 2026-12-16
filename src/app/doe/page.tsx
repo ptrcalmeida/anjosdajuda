@@ -9,7 +9,7 @@ import site from "@/data/site.json";
 export const metadata: Metadata = {
   title: "Faça uma Doação — Anjos d'Ajuda",
   description:
-    "Sua doação financia mutirões de castração em Arraial d'Ajuda, Porto Seguro (BA). R$ 190 = 1 castração. Cartão nacional e internacional, PIX e doação recorrente.",
+    "Sua doação financia mutirões de castração em Arraial d'Ajuda, Porto Seguro (BA). R$ 190 = 1 castração de gato no mutirão. Cartão nacional e internacional, PIX e doação recorrente.",
   alternates: { canonical: "/doe" },
 };
 

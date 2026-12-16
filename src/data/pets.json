@@ -84,17 +84,6 @@
     "featured": false
   },
   {
-    "id": "farofa",
-    "name": "Farofa",
-    "species": "Cão",
-    "gender": "Fêmea",
-    "age": null,
-    "description": "Farofa é uma aventureira de coração. Sempre curiosa, adora farejar cada canto e explorar tudo ao redor. Ideal para uma casa com quintal ou um pequeno terreno — precisa de espaço pra ser feliz do jeito dela. Pelagem areia, porte médio, energia e lealdade de sobra.",
-    "photo": "/pets/farofa.jpg",
-    "status": "available",
-    "featured": true
-  },
-  {
     "id": "lobinho",
     "name": "Lobinho",
     "species": "Cão",
@@ -130,15 +119,15 @@
     "featured": false
   },
   {
-    "id": "griselda",
-    "name": "Griselda",
+    "id": "farofa",
+    "name": "Farofa",
     "species": "Cão",
     "gender": "Fêmea",
     "age": null,
-    "description": "Griselda é uma senhora de muito estilo. Com seu pelo longo e ar tranquilo, ela saiu das ruas de Arraial d'Ajuda pronta pra conquistar um lar com sofá e carinho. Castrada.",
+    "description": "Farofa é uma senhora de muito estilo. Com seu pelo longo e ar tranquilo, ela saiu das ruas de Arraial d'Ajuda pronta pra conquistar um lar com sofá e carinho. Castrada.",
     "photo": "/pets/griselda.jpg",
     "status": "available",
-    "featured": false
+    "featured": true
   },
   {
     "id": "marronzinho",

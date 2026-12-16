@@ -66,14 +66,14 @@ export default function ApadrinhamentoPage() {
             <h3>Quanto vale cada contribuição</h3>
             <p style={{ fontSize: "2rem", fontWeight: 800, color: "var(--roxo-700)", margin: 0 }}>{brl(CUSTO_CASTRACAO)}</p>
             <p>
-              é o custo de referência de <strong>1 castração completa</strong>. Sua empresa escolhe quantas castrações
-              por mês quer apadrinhar.
+              castram <strong>1 gato no mutirão</strong>. A castração de cães custa a partir de R$ 260, conforme o
+              peso. Sua empresa escolhe quantas castrações por mês quer apadrinhar.
             </p>
             <Checklist
               items={[
-                `1 castração por mês = ${brl(CUSTO_CASTRACAO)}/mês`,
-                `3 castrações por mês = ${brl(3 * CUSTO_CASTRACAO)}/mês`,
-                `5 castrações por mês = ${brl(5 * CUSTO_CASTRACAO)}/mês`,
+                `1 gato por mês = ${brl(CUSTO_CASTRACAO)}/mês`,
+                `3 gatos por mês = ${brl(3 * CUSTO_CASTRACAO)}/mês`,
+                `5 gatos por mês = ${brl(5 * CUSTO_CASTRACAO)}/mês`,
               ]}
             />
             <p className="small muted">A proposta final é combinada com a equipe.</p>

@@ -15,8 +15,8 @@
     "pix_favorecido": "Anjos da Ajuda",
     "valores": [
       { "valor": 50, "descricao": "1 vacina antirrábica" },
-      { "valor": 190, "descricao": "1 castração completa" },
-      { "valor": 380, "descricao": "2 castrações" },
+      { "valor": 190, "descricao": "Castração de 1 gato ou gata no mutirão" },
+      { "valor": 260, "descricao": "Castração de 1 cão no mutirão (a partir de R$ 260, conforme o peso)" },
       { "valor": 500, "descricao": "1 semana de ração" }
     ],
     "internacional": {

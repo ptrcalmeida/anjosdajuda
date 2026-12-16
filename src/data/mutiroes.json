@@ -5,5 +5,11 @@
     "valor_arrecadado": 0,
     "mostrar": true
   },
-  "mutiroes": []
+  "mutiroes": [
+    {
+      "data": "2027-01-30",
+      "local": "Fraternidade Nova Terra, Arraial d'Ajuda",
+      "situacao": "abertas"
+    }
+  ]
 }

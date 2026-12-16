@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Checklist, Faq, MetaMutirao, MutiraoProximo, ResultadosMutiroes } from "@/components/blocks";
+import { BalancoAno, Checklist, CustosCastracao, Faq, MetaMutirao, MutiraoProximo, ResultadosMutiroes } from "@/components/blocks";
 import { PreInscricaoForm } from "@/components/forms/Forms";
-import { waLink } from "@/lib/site";
+import { waLink, WHATSAPP_MUTIRAO } from "@/lib/site";
 import castracao from "@/data/castracao.json";
 
 export const revalidate = 86400;
@@ -107,6 +107,16 @@ export default function CastracaoPage() {
             <Checklist items={castracao.orientacoes} />
           </div>
         </div>
+        <div className="wrap" id="custos" style={{ marginTop: 48 }}>
+          <div className="section-head">
+            <span className="eyebrow">Custos</span>
+            <h2>Quanto custa uma castração</h2>
+            <p className="muted">
+              Valores de referência por animal. Nos mutirões o custo é menor, por isso eles são a prioridade da ONG.
+            </p>
+          </div>
+          <CustosCastracao />
+        </div>
       </section>
 
       <section className="section section--lilac" id="inscricao" aria-labelledby="t-inscricao">
@@ -121,7 +131,7 @@ export default function CastracaoPage() {
             <p>Prefere conversar direto?</p>
             <a
               className="btn btn--wa"
-              href={waLink("Olá! Quero inscrever meu animal no próximo mutirão de castração da Anjos d'Ajuda.")}
+              href={waLink("Olá! Quero inscrever meu animal no próximo mutirão de castração da Anjos d'Ajuda.", WHATSAPP_MUTIRAO)}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -138,8 +148,10 @@ export default function CastracaoPage() {
         <div className="wrap">
           <div className="section-head">
             <span className="eyebrow">Resultados</span>
-            <h2 id="t-resultados">Mutirões realizados</h2>
+            <h2 id="t-resultados">Castrações em 2026</h2>
           </div>
+          <BalancoAno />
+          <h3 style={{ marginTop: 48 }}>Mutirões realizados</h3>
           <ResultadosMutiroes />
           <p style={{ marginTop: 16 }}>
             <Link className="arrow-link" href="/transparencia">
@@ -164,7 +176,7 @@ export default function CastracaoPage() {
           <div className="callout">
             <div>
               <h2>Não tem animal para castrar? Financie uma castração.</h2>
-              <p>R$ 190 cobrem uma castração completa. Empresas podem apadrinhar castrações todo mês.</p>
+              <p>R$ 190 castram um gato no mutirão; cães, a partir de R$ 260. Empresas podem apadrinhar castrações todo mês.</p>
             </div>
             <div className="btn-row">
               <Link className="btn btn--light" href="/doe">

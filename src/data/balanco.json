@@ -1,0 +1,13 @@
+{
+  "ano": 2026,
+  "total": 658,
+  "titulo": "castrações realizadas em Arraial d'Ajuda em 2026",
+  "frentes": [
+    { "quantidade": 521, "texto": "com {0}", "perfis": ["peregrinosvet"] },
+    { "quantidade": 198, "texto": "com {0} através da {1}", "perfis": ["vet_nomade", "liaarigato"] },
+    { "quantidade": 63, "texto": "via a UVZ da {0}", "perfis": ["prefeituraportoseguro"] },
+    { "quantidade": 54, "texto": "nas clínicas veterinárias {0} e {1}", "perfis": ["c.v.p.arraialdajuda", "arraialvet_"] }
+  ],
+  "meta_proximo_ano": "Nossa meta para 2027 é intensificar os mutirões.",
+  "gratidao": "Gratidão aos veterinários, aos empresários do Selo, aos voluntários, aos protetores, à UVZ e aos moradores responsáveis."
+}

@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 
+// Castração no mutirão: R$190 por gato ou gata; cães a partir de R$260, conforme o peso.
 const PRESETS = [
   { amount: 50, label: "1 vacina antirrábica" },
-  { amount: 190, label: "1 castração completa" },
-  { amount: 380, label: "2 castrações" },
+  { amount: 190, label: "Castração de 1 gato ou gata no mutirão" },
+  { amount: 260, label: "Castração de 1 cão no mutirão (a partir de, conforme o peso)" },
   { amount: 500, label: "1 semana de ração" },
 ];
 

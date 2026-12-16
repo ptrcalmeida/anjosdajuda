@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Parceiros, ResultadosMutiroes } from "@/components/blocks";
+import { BalancoAno, Parceiros, ResultadosMutiroes } from "@/components/blocks";
 import { brl } from "@/lib/site";
 import transparencia from "@/data/transparencia.json";
 
@@ -45,8 +45,10 @@ export default function TransparenciaPage() {
         <div className="wrap">
           <div className="section-head">
             <span className="eyebrow">Castrações</span>
-            <h2 id="t-mut">Resultados dos mutirões</h2>
+            <h2 id="t-mut">Castrações em 2026</h2>
           </div>
+          <BalancoAno />
+          <h3 style={{ marginTop: 48 }}>Mutirões realizados</h3>
           <ResultadosMutiroes />
         </div>
       </section>

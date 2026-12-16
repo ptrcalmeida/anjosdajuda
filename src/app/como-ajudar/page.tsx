@@ -39,7 +39,7 @@ export default function ComoAjudarPage() {
           <div className="cols cols--3">
             <Link className="card card--link" href="/doe">
               <h3>Doar</h3>
-              <p className="muted">PIX, cartão ou transferência internacional. R$ 190 financiam uma castração.</p>
+              <p className="muted">PIX, cartão ou transferência internacional. R$ 190 castram um gato no mutirão.</p>
               <span className="arrow-link">Doar agora</span>
             </Link>
             <Link className="card card--link" href="/apadrinhamento">

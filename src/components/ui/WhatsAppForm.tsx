@@ -27,12 +27,15 @@ export function WhatsAppForm({
   fields,
   submitLabel,
   consentText,
+  numero,
 }: {
   id: string;
   intro: string;
   fields: (Field | Field[])[];
   submitLabel: string;
   consentText: string;
+  /** Número de destino; sem ele, vai para o WhatsApp geral da ONG. */
+  numero?: string;
 }) {
   const uid = useId();
   const [error, setError] = useState("");
@@ -54,7 +57,7 @@ export function WhatsAppForm({
       .filter(Boolean);
     setError("");
     setSent(true);
-    window.open(waLink(`${intro}\n\n${lines.join("\n")}`), "_blank", "noopener,noreferrer");
+    window.open(waLink(`${intro}\n\n${lines.join("\n")}`, numero), "_blank", "noopener,noreferrer");
   }
 
   function renderField(f: Field) {

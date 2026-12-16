@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CardIcon, Depoimentos, Icons, MutiraoProximo, Parceiros, PetsDestaque, Stats } from "@/components/blocks";
+import balanco from "@/data/balanco.json";
 import { availablePets } from "@/lib/pets";
 import { waLink } from "@/lib/site";
 
@@ -112,7 +113,7 @@ export default function HomePage() {
             <Link className="card card--link" href="/doe">
               <CardIcon>{Icons.heart}</CardIcon>
               <h3>Doar</h3>
-              <p className="muted">R$ 190 financiam uma castração. PIX, cartão ou transferência internacional.</p>
+              <p className="muted">R$ 190 castram um gato no mutirão. PIX, cartão ou transferência internacional.</p>
               <span className="arrow-link">Fazer uma doação</span>
             </Link>
             <Link className="card card--link" href="/apadrinhamento">
@@ -200,6 +201,11 @@ export default function HomePage() {
             <h2 id="t-impacto">13 anos no mesmo lugar, com a mesma missão.</h2>
           </div>
           <Stats />
+          <p style={{ marginTop: 20 }}>
+            <Link className="arrow-link" href="/castracao#resultados" style={{ color: "var(--lilas-300)" }}>
+              {`Em ${balanco.ano}, ${balanco.total.toLocaleString("pt-BR")} castrações em Arraial d'Ajuda. Veja o balanço`}
+            </Link>
+          </p>
         </div>
       </section>
 
